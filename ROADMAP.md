@@ -23,7 +23,7 @@ Implemented, committed and pushed as source `b88014e` (`agentic-desk`), with thi
 <a id="current-delivery-status--2026-11-27-utc"></a>
 ## Current delivery status — 2026-11-30 UTC
 
-**30 November 2026 (no session: the owner had paused the program until 16:09 IST).** Running now: release `20261130T113909Z-bfb0a6c6befc` (built from the source repository's `14208da`, 17:09 IST, on the owner's word): converged, kernel `OPERATING`, book flat, OpenAlgo in analyze mode, broker Upstox. The day's first release, `20261130T104752Z-4ee5426adbf7` (16:19 IST), carried the reboot fix (the release owns the `/run` folders) and Step B (D-035: the program runs its own day, beside the old timers until real sessions prove each part). The standing mandate (D-030) covers the day; its first live open is 1 December. Details: the source repository's `HANDOFF.md`, "Final state, 30 Nov 2026". The entries below are the earlier days' record.
+**30 November 2026 (no session: the owner had paused the program until 16:09 IST).** Running now: release `20261130T130916Z-badba7261387` (built from the source repository's `c928fb4`, 18:39 IST, on the owner's word; it fixes the backup's weekly check, which a reframed but intact object had failed): converged, kernel `OPERATING`, book flat, OpenAlgo in analyze mode, broker Upstox. The day's first release, `20261130T104752Z-4ee5426adbf7` (16:19 IST), carried the reboot fix (the release owns the `/run` folders) and Step B (D-035: the program runs its own day, beside the old timers until real sessions prove each part). The standing mandate (D-030) covers the day; its first live open is 1 December. Details: the source repository's `HANDOFF.md`, "Final state, 30 Nov 2026". The entries below are the earlier days' record.
 
 ### 27 November 2026
 
