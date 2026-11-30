@@ -212,7 +212,7 @@ Proved on the real bucket on 21 November 2026 (`scripts/verify_backup.py`): one 
       creating system users after its directory table, and the refused activation's undo reading polkit's rules
       (25 November, source `8afc491`).
 14. **Messaging (D-022, D-023), built and released 25 November 2026** (`at-messenger.service` installed, disabled
-    until `messaging.channels` names a channel). Next, the owner chooses a channel and sets it up in OpenAlgo (start
+    until `messaging.channels` names a channel). Set aside by the owner on 30 November 2026 ("skip alerts for now"). When reopened, the owner chooses a channel and sets it up in OpenAlgo (start
     the Telegram bot and `/link`, or pair WhatsApp, or a Slack or Discord webhook switched on at OpenAlgo's `/alerts`),
     copies the OpenAlgo key for the messenger (source guide 01 section 3.6) and, if wanted, turns on
     `messaging.trade_alerts.enabled`. First live check: one real message per channel, on the owner's word.
