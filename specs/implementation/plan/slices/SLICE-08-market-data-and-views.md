@@ -25,7 +25,7 @@
 
 * **SLICE-09:** strategies' input requirements and what they do with an unmet one; the decision pass's wait for a window's seal and its bound; the consumers of the `exact_minute` join and of the five reads step 3 builds for SLICE-09 (BuyerEdge's scoring).
 * **SLICE-11:** the market process's service unit, supervision and retention.
-* **PRF-ADM-07 (Deviation from the delivery plan's SLICE-08 row):** planner parity over recorded days (`scripts/compare_parity.py`, class P) needs recorded sessions, captured with TASK-S11-07. It runs then, before any live use, as PRF-PRT-08 does. Step 5's port parity (PRF-MKT-07) is its unit-level stand-in, and step 4 checks the PE delta sign at the source (SLICE-04 step 3's carried check).
+* **PRF-ADM-07 (Deviation from the delivery plan's SLICE-08 row):** planner parity over recorded days (`scripts/compare_parity.py@e28e406`, class P) needs recorded sessions, captured with TASK-S11-07. It runs then, before any live use, as PRF-PRT-08 does. Step 5's port parity (PRF-MKT-07) is its unit-level stand-in, and step 4 checks the PE delta sign at the source (SLICE-04 step 3's carried check). **Owner amendment, 3 December 2026 (D-039, D-040):** the recorded-day comparison is dropped for good; the golden cases are the proof.
 * **Canvas beyond confirmed swings,** and its renderer: later Canvas work.
 
 ## Steps
@@ -147,7 +147,7 @@ The authorities are the spec's [Records and identity](../../design/market-data-a
 | Boundary | No module under `src/autonomous_trading/kernel/` imports `autonomous_trading.market`, checked with `ast` over every `kernel/**/*.py` |
 | Legacy parity | Each case of `tests/fixtures/market/fold_golden.json` (tree delta **T-41**): the target's revision-1 bars equal legacy's `_fold` output field by field, matched by window start `t`, the floats compared as `repr` strings |
 
-**The golden file.** `scripts/gen_fold_parity.py` (tree delta **T-42**), run once against a legacy checkout at 445eb116, never in the suite, as SLICE-06's `scripts/gen_trail_parity.py`.
+**The golden file.** `scripts/gen_fold_parity.py@56665df` (tree delta **T-42**), run once against a legacy checkout at 445eb116, never in the suite, as SLICE-06's `scripts/gen_trail_parity.py@56665df`.
 
 * **Loading legacy:** it puts the legacy checkout's root on `sys.path` and imports `src.data.marketdata.ticks` (the module uses package-relative imports, so a file-path load does not work).
 * **Cases:** 40, from `random.Random(seed)` for seeds 0–39. Each has 1–200 ticks over 1–5 one-minute windows on `day = "2026-11-02"`, between 10:00 and 10:05 IST. Each tick draws its price field (one of the four, sometimes none), its size field (one of the three, sometimes none) and its time field (one of the four, in a numeric seconds, milliseconds or ISO form, sometimes none), with finite values only: no NaN or infinite price, size or time is ever generated. `event_ms` is the tick's own time, or for a tick without one the arrival; `arrival_ms = event_ms + rng.randint(0, 7000)`, so no tick is late and every case is compared.
@@ -182,7 +182,7 @@ Each is applied with every anchor checked before writing, and restored byte for 
 | `src/autonomous_trading/market/view.py` | New: `on_time`, `fold`, `bars`, `resample`, `late_counts` |
 | `tests/unit/test_market_windows.py` | New (T-40) |
 | `tests/fixtures/market/fold_golden.json` | New (T-41), generated once |
-| `scripts/gen_fold_parity.py` | New (T-42) |
+| `scripts/gen_fold_parity.py@56665df` | New (T-42) |
 
 No existing test or `tests/conftest.py` changes: step 1 adds pure code that nothing yet calls.
 
@@ -1012,13 +1012,13 @@ Commit `e070d01` on `slice-08`, on top of `fb8f2bb`. It changes 22 paths (24,318
 | Gap parity | Each of the 40 cases of `gap_golden.json` in `tests/fixtures/market` (R-9): each snapshot one chain record with expiry `02NOV26` and `arrival_at` `event_at` + 300 ms, read through the `protection` view at the last stamp + 60 s. Compared: the closes' `ts` and `close` with legacy's bars, and `bars_from_closes` with them (`open`, `high`, `low`, `close` as `repr`); `gap_of`'s source, `gap_from`, `gap_to` and unseen stamps; `day_high_jump` with legacy's jump; `gap_peak`'s existence with legacy's candidate; the live peak; when legacy recorded, the peak, its source (`leg_day_high` or `unseen_close`) and `repr(would_be_sl(...))` against its shadow `sl`; a candidate that legacy did not record is not above the live peak |
 | Coverage | A loop whose spot fetch returns `[]` writes `gap` `empty` with null `first_seq` and `last_seq`; `StoreMarket.coverage(view, "NIFTY")` lists it and the chain's `covered` row, not a row on another date or committed after the view's head; `CoverageEntry` refuses `stale` |
 
-**The gap golden file.** `scripts/gen_fold_parity.py` (T-42) gains `--gaps`, which writes only `gap_golden.json` in `tests/fixtures/market` (R-8). It is run once, never in the suite:
+**The gap golden file.** `scripts/gen_fold_parity.py@56665df` (T-42) gains `--gaps`, which writes only `gap_golden.json` in `tests/fixtures/market` (R-8). It is run once, never in the suite:
 
 ```
 python -I scripts/gen_fold_parity.py --gaps --legacy <root holding src/> --rfl <path to run_framework_live.py> --out tests/fixtures/market/gap_golden.json
 ```
 
-* **Loading legacy:** `trail.py` by file path, as `scripts/gen_trail_parity.py`, registered as `src.core.framework.protection.trail`. `src`, `src.core`, `src.core.framework`, `src.core.framework.protection`, `src.data`, `src.data.marketdata` and `src.data.marketdata.store` are installed as empty modules linked to their parents, so the real legacy package never imports; the store stub's `snapshots(root, underlying, day)` yields the current case's polls. RFL's `_stamp_secs`, `_premium_bars`, `_trail_gap`, `_leg_day_high_jump` and `_record_trail_gap` are taken by `ast` and executed in one namespace holding `datetime`, `Any`, `_TRAIL_SEEN = {}`, `_TRAIL_SHADOW = {}`, `_TRAIL_GAP_SECS = 120.0` and `STORE = "case"`.
+* **Loading legacy:** `trail.py` by file path, as `scripts/gen_trail_parity.py@56665df`, registered as `src.core.framework.protection.trail`. `src`, `src.core`, `src.core.framework`, `src.core.framework.protection`, `src.data`, `src.data.marketdata` and `src.data.marketdata.store` are installed as empty modules linked to their parents, so the real legacy package never imports; the store stub's `snapshots(root, underlying, day)` yields the current case's polls. RFL's `_stamp_secs`, `_premium_bars`, `_trail_gap`, `_leg_day_high_jump` and `_record_trail_gap` are taken by `ast` and executed in one namespace holding `datetime`, `Any`, `_TRAIL_SEEN = {}`, `_TRAIL_SHADOW = {}`, `_TRAIL_GAP_SECS = 120.0` and `STORE = "case"`.
 * **Cases:** 40, `random.Random(1000 + seed)` for seeds 0–39, on 2026-11-02. Each has 6–14 polls from 10:00:00 IST, each 60 s after the last or, with probability 0.2, 120–240 s; stamps `datetime(…, tzinfo=IST).isoformat()`. One row, strike 24000: the CE leg `NIFTY02NOV2624000CE` with `ltp` a walk from 100.0 rounded to 0.05 (absent with probability 0.1 after the first poll, F-5) and `high` the running maximum of `ltp`, shown raised by 0.5–5.0 (rounded to 0.05) with probability 0.3 for that poll only, and absent with probability 0.1; a PE leg as noise. `since` is the first stamp. A rebuild when `seed % 5 == 0` (no seen stamp); otherwise the seen bar index is `1 + int(pick × (len(bars) − 2))`, `pick` the case's next random draw, and the ladder is stepped at each `k` from 1 to it over `bars[:k + 1]`.
 * **The ladder:** `TrailSettings()`; `TrailPosition(entry_premium=e, tgt=e + 30.0, sl=e − 10.0, slot_id="case", entry_conviction=0.0, initial_sl=e − 10.0, remaining_qty=75)`, `e` the first bar's close; `managed = SimpleNamespace(engine=PremiumTrail(settings), position=pos)`, so `engine.cycle` is legacy's `on_bar` without its emitter (`src/core/framework/runtime/orchestrator.py:933-958`). Each live cycle is a fresh `PremiumTrail`, as the target's `trail.step`.
 * **The pass:** `bars = _premium_bars("NIFTY", day, symbol, since=since)`; `gap = _trail_gap("case", bars, rebuilt=…)`; `pre = deepcopy(managed)` when there is a gap; the live cycle at `len(bars) − 1`; `jump = _leg_day_high_jump(...)` over the gap; `_record_trail_gap("case", managed, pre, gap, bars, symbol=…, underlying="NIFTY", day=…, emit=…, quiet=True)`, the emitter keeping its keyword arguments.
@@ -1091,7 +1091,7 @@ Each is applied with its anchor checked first (exactly one occurrence), one at a
 | `tests/conftest.py` | `FixtureMarket.resolve`, `highs`, `high_rows` and the new arguments |
 | `tests/integration/test_market_port.py` | New (T-46) |
 | `tests/unit/test_market_ingest.py`, `tests/unit/test_market_view.py`, `tests/unit/test_protection_states.py`, `tests/unit/test_protection_basket.py` | The changes above |
-| `scripts/gen_fold_parity.py`, `tests/fixtures/market` | `--gaps`; `gap_golden.json`, generated once |
+| `scripts/gen_fold_parity.py@56665df`, `tests/fixtures/market` | `--gaps`; `gap_golden.json`, generated once |
 
 No new tree delta: the golden file sits in T-41's directory, as step 4's captures sit in T-31's, and its generator is T-42's. No ledger migration; the market store's schema goes from 1 to 2.
 

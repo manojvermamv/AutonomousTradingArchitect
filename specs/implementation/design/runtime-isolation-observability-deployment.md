@@ -255,7 +255,7 @@ At 10:05 an unexpected exception escapes a pass. The host stops dispatch and exi
   | Legacy's own read load on the account | OpenAlgo's request log and legacy's polling in the recorded sessions; the budget left for the target's reads while legacy still trades (step 10, SLICE-13) |
   | `recovery.routine_advance_limit` | Not measured: approved by the owner with the release binding (sessions spec) |
 
-* **Recorded sessions** captured here also feed PRF-ADM-07 and PRF-PRT-08, which run through `scripts/compare_parity.py` before any live use (SLICE-06 and SLICE-08 exclusions).
+* **Recorded sessions** captured here also feed PRF-ADM-07 and PRF-PRT-08, which ran through `scripts/compare_parity.py@e28e406` before any live use (SLICE-06 and SLICE-08 exclusions); since D-040 (3 December 2026) the golden tests carry them and no report is made before live.
 
 ### Installer (`deploy/install.py`)
 
@@ -386,6 +386,6 @@ PRF-PRT-14 (the supervisor cannot construct a sending adapter, open the authorit
   starts (`OnActiveSec=1s`), so a stack started while the market is live runs the strategy that day; the host's start
   gate still skips a closed day and refuses until the market store has live ticks and a confirmed bar.
 * **The host stays on; the owner reads the data (D-010, `d3645ce`).** The EC2 idle auto-stop counts the installed
-  kernel as work (`scripts/at-trading-work-probe`). The sysusers file adds the owner's own login (the human `uid:` row
+  kernel as work (`scripts/at-trading-work-probe@d3645ce`; superseded by D-038: `deploy/host/at-trading-work-probe` asks `at day`). The sysusers file adds the owner's own login (the human `uid:` row
   of `operator.owner`, named by the host's passwd) to `at-ledger-readers`, `at-market-readers` and
   `at-assessment-readers`: read-only, never a writer's or a key holder's group, and no user is created.

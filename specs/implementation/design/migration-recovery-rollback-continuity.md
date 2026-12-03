@@ -16,7 +16,7 @@
   | `operations/deployment.py` | [Transition log and convergence](#transition-log-and-convergence-operationsdeploymentpy), [The initial cutover](#the-initial-cutover-operationsdeploymentpy) |
   | `adapters/compatibility.py` | [Legacy readers](#legacy-readers-adapterscompatibilitypy), [Compatibility projections](#compatibility-projections-adapterscompatibilitypy), [The disarmed shadow](#the-disarmed-shadow) (its legacy inputs) |
   | `scripts/migrate_legacy.py@3c49916f6`, `resources/migrations/010_import.sql` (proposed tree delta T-91; 009 is taken by SLICE-12) | [History import](#history-import-scriptsmigrate_legacypy), [Upgrade or import](#upgrade-or-import-task-s13-01) |
-  | `scripts/compare_parity.py` | [Same-head comparison](#same-head-comparison-scriptscompare_paritypy) |
+  | `scripts/compare_parity.py@e28e406` (retired, D-040) | [Same-head comparison](#same-head-comparison-scriptscompare_paritypye28e406) |
   | `scripts/verify_recovery.py` | [The clean-host rehearsal](#the-clean-host-rehearsal-scriptsverify_recoverypy) |
   | `scripts/check_release.py` | [Transition log and convergence](#transition-log-and-convergence-operationsdeploymentpy) |
   | `docs/migration.md@3113242` | [Records this spec keeps](#records-this-spec-keeps) |
@@ -328,9 +328,9 @@ The shadow is the target running beside legacy on production observations, holdi
 * **Read load.** The shadow makes no broker call. The copier's reads of legacy's files and its one nightly backup-API read of legacy's ledger are its whole load on legacy; the nightly read is measured beside legacy's commit latency the first night (A03-F4), and `shadow.copy_interval_secs` is refusing and measured, with legacy's own feeder interval of 30 s as evidence (`src/tier1/shadow.py:59-62`).
 * **Nightly import rehearsal.** After the close, `migrate_legacy.py` imports the day's copied stores into a separate rehearsal ledger at a pinned boundary, so the importer's accounting is proved on real records every day before it is used once at cutover.
 
-### Same-head comparison (`scripts/compare_parity.py`)
+### Same-head comparison (`scripts/compare_parity.py@e28e406`)
 
-`compare_parity.py shadow --day D` compares legacy and the shadow at one pinned pair of heads, never "latest against latest". Its other modes run the retained-behaviour parity proofs PRF-ADM-07, PRF-PRT-08 and PRF-STR-10 on recorded sessions (their owners' specs).
+`compare_parity.py shadow --day D` compares legacy and the shadow at one pinned pair of heads, never "latest against latest". Its other modes run the retained-behaviour parity proofs PRF-ADM-07, PRF-PRT-08 and PRF-STR-10 on recorded sessions (their owners' specs). The `shadow` mode went with D-015 and the script itself with D-040 (3 December 2026).
 
 * **The head pair.** Legacy's boundary `B` is the import boundary pinned after the close (ledger head and file prefixes). The shadow's head `H` is the shadow ledger's head after it has processed every input whose arrival is at or before `B`'s capture instant. The report names both; a comparison over unpaired heads is refused.
 * **The comparison set** (`README.md:1199`):

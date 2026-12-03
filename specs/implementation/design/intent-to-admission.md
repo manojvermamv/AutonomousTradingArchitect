@@ -405,7 +405,7 @@ Class **T** is an automated test; **P** is a parity comparison run by a script o
 | PRF-ADM-04 | T | `tests/unit/test_admission_checks.py` | Each stage A and B row refuses with its code and is recorded or not as stated; CUJ-ADM-2, -3, -4; F-A5; F-A6; resulting exposure recorded | admission trusts the label |
 | PRF-ADM-05 | T | `tests/integration/test_entry_outcomes.py` | CP-A1 retry admits once; a retry after a recorded refusal is evaluated afresh | — |
 | PRF-ADM-06 | T | `tests/integration/test_shared_engine.py` | The same recorded reviews give the same applications and pause events in live and replay | replay runs fresh inference |
-| PRF-ADM-07 | P (parity over recorded days, retained scope) | `scripts/compare_parity.py` | Recorded-day plans match legacy plans for retained behaviour (POL-024 scope, A08-F3), except listed corrections | plans differ outside listed corrections |
+| PRF-ADM-07 | P (parity over recorded days, retained scope) | the planner golden tests (`tests/unit/test_planner_rules.py`); `scripts/compare_parity.py@e28e406` retired by D-040 | Recorded-day plans match legacy plans for retained behaviour (POL-024 scope, A08-F3), except listed corrections | plans differ outside listed corrections |
 | PRF-ADM-08 | T | `tests/unit/test_planner_rules.py` | The intent and plan contracts carry exactly the listed fields, including product and protective levels, and no order identity | a field is missing or an order ID is accepted |
 | PRF-ADM-09 | T | `tests/unit/test_admission_checks.py` | F-A7; capacity cases against a hand calculation; heads bound in `COMMAND_ADMITTED`; a structure's reservation (deferred while the Q-020 answer refuses every structure) | capacity uses a stale snapshot |
 

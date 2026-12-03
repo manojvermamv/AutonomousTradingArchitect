@@ -1106,7 +1106,7 @@ AutonomousTrading/                         # Recompose existing behavior into on
 │   ├── isolated_work.py                   # Start work with verified isolation
 │   ├── safe_tests.py                      # Reuse resource and production-store test protection
 │   ├── migrate_legacy.py                  # Account for every record at pinned source boundaries
-│   ├── compare_parity.py                  # Compare explicitly retained behavior across compositions
+│   ├── compare_parity.py                  # Retired 3 Dec 2026 (D-040): the golden tests carry parity
 │   ├── verify_recovery.py                 # Exercise isolated crash and restore acceptance
 │   └── check_release.py                   # Observe artifact and process convergence
 ├── tests/                                 # Fresh requirement proofs with selectively reused evidence

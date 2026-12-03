@@ -20,7 +20,7 @@
 
 * **SLICE-08:** the real stable views, bars, ticks and the feed-gap flag. SLICE-06 reads them through `MarketPort`, extended with labelled synthetic fixture fields (the protection spec's delivery row).
 * **SLICE-11:** PRF-PRT-14 (the supervisor cannot send), and the kernel host's loop that drives the protection loop (with PRF-PRT-06's "kernel frozen" half, a Deviation recorded in step 2).
-* **PRF-PRT-08 (Deviation from the delivery plan's SLICE-06 row):** the parity comparison over recorded days (`scripts/compare_parity.py`, class P) runs once recorded sessions are captured with TASK-S11-07, before any live use. Step 1's golden cases, generated once from the legacy ladder and run in every suite, are its unit-level stand-in.
+* **PRF-PRT-08 (Deviation from the delivery plan's SLICE-06 row):** the parity comparison over recorded days (`scripts/compare_parity.py@e28e406`, class P) runs once recorded sessions are captured with TASK-S11-07, before any live use. Step 1's golden cases, generated once from the legacy ladder and run in every suite, are its unit-level stand-in. **Owner amendment, 3 December 2026 (D-039, D-040):** the recorded-day comparison is dropped for good; the golden cases are the proof.
 * **TASK-S07-05:** the order in which OpenAlgo places a basket's legs, and how the broker margins SELL legs that rest before the BUY fills. Both are endpoint-contract items needed before live use; they block no step.
 
 ## Steps
@@ -96,7 +96,7 @@ All legacy citations are at 445eb116.
   * the bars and delta from `MarketPort` fixtures;
   * the catch-up of bars missed while the kernel was down, keyed by the recorded `view_id`;
   * the opposing score per the owner's answer to [Q-024](../../decisions/owner-questions.md#q-024). Until then step 2 refuses to build the trail loop (step 2's scope).
-* **Golden cases from legacy** (`tests/fixtures/trail_parity_445eb116.json`, tree delta **T-33**). They are generated once by `scripts/gen_trail_parity.py` (tree delta **T-35**), run with `python -I` against a legacy checkout of OA@445eb116 named by `--legacy <path>`. The generator never runs in the test suite.
+* **Golden cases from legacy** (`tests/fixtures/trail_parity_445eb116.json`, tree delta **T-33**). They are generated once by `scripts/gen_trail_parity.py@56665df` (tree delta **T-35**), run with `python -I` against a legacy checkout of OA@445eb116 named by `--legacy <path>`. The generator never runs in the test suite.
   * **Paths:** `random.Random(seed)` with only `.random()`, seeds 1–4.
     * Each path has 40 one-minute bars on one exchange day, starting 09:15, except seed 4, which has 25 bars on the prior day and then 40.
     * Each close is the previous close times `(1 + (r − 0.45) × 0.06)`, rounded to 0.05.
@@ -208,7 +208,7 @@ All legacy citations are at 445eb116.
 | `src/autonomous_trading/resources/events.schema.json` | The three events |
 | `src/autonomous_trading/settings/schema.py`, `loader.py`, `resources/defaults.yaml` | `protection_placement`, `protection_stop_order_type` |
 | `src/autonomous_trading/kernel/admission.py` | The reserved-role refusal |
-| `scripts/gen_trail_parity.py` | New (T-35): the golden-case generator, run once against legacy |
+| `scripts/gen_trail_parity.py@56665df` | New (T-35): the golden-case generator, run once against legacy |
 | `tests/fixtures/trail_parity_445eb116.json` | New (T-33) |
 | `tests/conftest.py`, `tests/unit/test_policy_parameters.py` | The two settings |
 | `tests/unit/test_protection_states.py` | New: the step's tests |
@@ -360,7 +360,7 @@ All citations are at 445eb116. The live host is `scripts/run_framework_live.py`,
 * **Q-024 B.** The loop cycles with `opposing_score=None`. `trail.py` keeps the parameter because it is ported unchanged, and step 1's `opposing` golden case stays as a characterization of the library.
 * **Q-025 B: the refused outcome is the host's put-back.**
   * `trail.step` changes: `refused` is a copy of `accepted` with `sl` set back to the stop before the cycle. Every other field keeps the move's value. The two outcomes are equal when `sl` did not move.
-  * `scripts/gen_trail_parity.py` emulates that put-back for the `refused` state and regenerates `tests/fixtures/trail_parity_445eb116.json` against the same legacy checkout.
+  * `scripts/gen_trail_parity.py@56665df` emulates that put-back for the `refused` state and regenerates `tests/fixtures/trail_parity_445eb116.json` against the same legacy checkout.
 * **The host's ladder inputs, taken as the host's:**
   * no `delta`;
   * bars built from closes (below);
@@ -582,7 +582,7 @@ No structure is admitted (Q-020), so step 2 adds no structure code. The spec's m
 | `src/autonomous_trading/contracts/decisions.py` | `ProtectionPolicy.from_resolved` |
 | `src/autonomous_trading/kernel/ledger/store.py` | `_protection_shape` accepts both states `{}` together |
 | `src/autonomous_trading/bootstrap.py` | Composes the loop under `stop_on_fill`; `Composition.protection` |
-| `scripts/gen_trail_parity.py`, `tests/fixtures/trail_parity_445eb116.json` | The host's put-back for `refused`; regenerated |
+| `scripts/gen_trail_parity.py@56665df`, `tests/fixtures/trail_parity_445eb116.json` | The host's put-back for `refused`; regenerated |
 | `tests/conftest.py` | `ADMISSION_SETTINGS` binds `basket_at_plan`; `FixtureMarket.closes`, `latest_tick`; `FakeCalendar.day` offset 330; `protected_plan` (below) |
 | `tests/unit/test_protection_states.py` | The step's unit tests; step 1's `test_two_outcomes` updated |
 | `tests/integration/test_protection_kernel.py` | New: CUJ-PRT-1 (no worker exists), CUJ-PRT-4, CP-P3, the exit sequence |

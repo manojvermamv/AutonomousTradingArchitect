@@ -633,7 +633,7 @@ A fresh reviewer read SLICE-08…15 against OA_NEW `f202caa`. Every step is buil
     * **Not changed.** The synthetic `A0` and `_real_bundle_readers` fixtures keep `candidate: []`, because their ledgers hold no promotion record.
 * **TASK-S12-09 golden file** (SLICE-12 lines 9, 34, 137): `tests/fixtures/research/legacy_identity_445eb116.json` does not exist, so `test_candidate_freeze.py:185` and `test_custody_ledger.py:213` always skip. The first half needs only the local legacy checkout at 445eb116 and synthetic inputs, so it is buildable here; the second half (the EC2 comparison) is void with the server.
   * **Done 2026-11-14** (OA_NEW, commit `d8cd25a`; as built in SLICE-12 under "TASK-S12-09 first half as built").
-    * `scripts/gen_research_parity.py` writes the golden from a `git archive 445eb116` export. Two runs gave identical bytes.
+    * `scripts/gen_research_parity.py@56665df` writes the golden from a `git archive 445eb116` export. Two runs gave identical bytes.
     * Its custody and bundle values equal the ones legacy computed for step 1 and step 3.
     * The two skipped tests now run and pass, and `test_promotion_gate.py::test_golden` is new. The three files ran twice: 91 passed, 0 skipped.
     * Four breaks were each caught, and every file was restored.

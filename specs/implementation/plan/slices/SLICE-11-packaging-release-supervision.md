@@ -35,7 +35,7 @@
 * **SLICE-14:** activating the target as the production writer (the first `SWITCHED` on the production host), and retiring the old route, including the root operation that removes legacy's units and drop-ins (step 7's carry; until then step 7's `apply-root` refuses on a host where they exist).
 * **SLICE-04 and SLICE-06:** whether the target carries legacy's gateway backstop `daily_loss_limit` 5000 (`config/profiles/enforcing.yaml:104`), which sits above both limit layers.
 * **The migration spec's deepening** (the SLICE-13/14 owner): the recovery-set manifest, `operations/backup.py`, `operations/restore.py`, `scripts/verify_recovery.py`, `scripts/check_release.py` and the send-lease store adapter. Step 8 is deepened only after those sections exist; this slice does not specify them.
-* **PRF-ADM-07 and PRF-PRT-08:** they run through `scripts/compare_parity.py` (migration spec) on the recorded sessions step 9 captures, before any live use, as SLICE-06 and SLICE-08 recorded.
+* **PRF-ADM-07 and PRF-PRT-08:** they run through `scripts/compare_parity.py@e28e406` (migration spec) on the recorded sessions step 9 captures, before any live use, as SLICE-06 and SLICE-08 recorded. **Owner amendment, 3 December 2026 (D-039, D-040):** dropped for good; the golden tests carry them.
 
 ## Steps
 
