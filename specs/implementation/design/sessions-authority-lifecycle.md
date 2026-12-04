@@ -371,7 +371,7 @@ recovery.advance(principal)                                  # a human RECOVERY_
 | `recovery_advance` (including recording `OLD_HOST_FENCED`) | refused | allowed | not applicable |
 | Routine advance by `kernel:recovery` under `recovery.routine_advance: standing` (not an `authority.check` action) | refused | allowed only when every routine check holds | not applicable |
 | `attempt_resolve` | refused | refused (`SES-R09`) | allowed |
-| Reconciliation records (`RESOLVED_*`, `FILL`, `LEG_ASSIGNED`, `RESIDUAL_RECORDED`, `COMPLETED`, `CONFLICT_RECORDED`, `FOREIGN_RECORDED`, `RECONCILIATION_ESCALATED`), by `kernel.lifecycle` | refused (no writes) | allowed after recovery steps 1–3 (A04-F1) | allowed |
+| Reconciliation records (`RESOLVED_*`, `FILL`, `LEG_ASSIGNED`, `RESIDUAL_RECORDED` (never built), `COMPLETED`, `CONFLICT_RECORDED`, `FOREIGN_RECORDED`, `RECONCILIATION_ESCALATED`), by `kernel.lifecycle` | refused (no writes) | allowed after recovery steps 1–3 (A04-F1) | allowed |
 
 Restrictions can be added while recovering; permissions are widened only in `OPERATING`.
 

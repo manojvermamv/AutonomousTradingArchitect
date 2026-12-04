@@ -133,7 +133,7 @@ wakes arriving during a pass are merged into one next pass:
 
 on worker return (command_key, attempt_no, result: TransportResult):
     decision = outcome decision for result          # kernel.reservations: reservation_after for rejected legs;
-                                                    # kernel.lifecycle: RESIDUAL_RECORDED for a partly reached entry
+                                                    # kernel.lifecycle: RESIDUAL_RECORDED for a partly reached entry (never built, 4 Dec 2026)
     commit OUTCOME_<CLASS>(command_key, attempt_no, epoch, legs, unassigned_order_ids, reason,
                            raw_digest) with the decision's records, in one transaction
     worker[account] becomes idle
