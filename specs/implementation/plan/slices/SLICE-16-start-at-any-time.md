@@ -6,6 +6,8 @@
 
 > **Owner amendment — 27 November 2026 (correction):** The example profile now ships the account cutoff set: `account.limits.no_new_trade_after: "15:10"` (`config/live.example.yaml:119`). The 26 November note's "ships it unset (`config/live.example.yaml:245`)" is wrong now: that row carries the cutoff; only the per-strategy example row (`:251`) and the shipped default (`src/autonomous_trading/resources/defaults.yaml:109`) stay unset.
 
+> **Status — 4 December 2026:** Built; the code and `docs/decisions.md` (source repository) are the current truth; kept as the record of the plan. Since the plan: the replay composition moved to `src/autonomous_trading/replay_composition.py`; the audit table's `bootstrap.py` lines are pinned to the commit they were read at (`f3fe4431`, 12 November 2026). Record: [2026-12-04-reality-check](../../consistency/2026-12-04-reality-check.md).
+
 * **Status:** built (2026-11-14): steps 1–5 as built below. Step 1 (the audit) is built: it is this file's [Step 1 — audit (as built)](#step-1--audit-as-built). Steps 2–5 began as outlines in the standing rules' sense: each step's exact detail was written just before it is built, reviewed by two fresh EGM reviewers, built, run twice with the suite, break-checked and recorded "as built".
 
 > **Owner amendments, 17–18 November 2026 (D-005, D-007).** Polling and the start gate follow recorded sessions. A mid-session restart now ends the day, so R1 and the clean-stop row must be re-run.
@@ -132,7 +134,7 @@ Marks: **C** correct already. **D** defect. **M=** money behaviour that already 
 
 | # | Where | What it assumes | Mark |
 |---|---|---|---|
-| 37 | `bootstrap.py:2263-2276` | The dataset replay fixes every day at 09:15–15:30, ignoring the recorded session | D |
+| 37 | `bootstrap.py@f3fe4431:2263-2276` | The dataset replay fixes every day at 09:15–15:30, ignoring the recorded session | D |
 | 38 | `research/replay.py:1451-1466`, `:1671-1693` | `ReplaySpec` has any `session_open/close` and records them in `clock_identity`. This is the hook for windows. | C |
 | 39 | `research/datasets.py:755`; `research/trials.py:197`, `:741-816`; `research/evaluation.py:891-900`, `:2164-2185` | Datasets, trials, the evaluation and the locked exam are whole days only | D (deliverable 4 not built) |
 | 40 | `research/rl/environment.py:163-164`, `:180-188`; `research/rl/policy.py:836-837`, `:936-937` | NSE's regular session is part of the policy identity bound to legacy's `history.py` | C (changing it changes identity; D-2) |
@@ -145,7 +147,7 @@ Marks: **C** correct already. **D** defect. **M=** money behaviour that already 
 |---|---|---|---|
 | 43 | `tests/replay/replay_harness.py:237-249`, `:289-299` | Night skip between replayed days | C (built) |
 | 44 | `tests/replay/replay_harness.py:317-318`, `:332` | `start=(h, m)` exists, but `ShadowDriver.step` commits every batch already due at the first step (`operations/shadow_run.py:279-282`). A late start therefore replays as "the market host ran all morning". It cannot model a late market host or a restart. | D (harness) |
-| 45 | `tests/replay/replay_harness.py:280-286`; `bootstrap.py:2389` | A fixed 09:15–15:30 fact for the converted days. The receipt's `routine_advance` is `never`, so no routine restart can be exercised. | C for the days; D for restarts (fixed in step 4) |
+| 45 | `tests/replay/replay_harness.py:280-286`; `bootstrap.py@f3fe4431:2389` | A fixed 09:15–15:30 fact for the converted days. The receipt's `routine_advance` is `never`, so no routine restart can be exercised. | C for the days; D for restarts (fixed in step 4) |
 
 > **Owner amendment, 20 November 2026 (D-015).** `ShadowDriver` (`src/autonomous_trading/operations/shadow_run.py@3f2b09b`) was removed in `d0133c5`; rows 44 and 45 and step 4's R3 relay now read `ReplayDriver` and `owner_act` in `tests/replay/replay_harness.py`.
 
@@ -338,7 +340,7 @@ Marks: **C** correct already. **D** defect. **M=** money behaviour that already 
 
 **Behaviour.**
 
-* **The window.** `ResearchWindow(day, slices)` has one or more half-open `[from, to)` exchange-time slices on one date. Slices are non-overlapping, ordered and inside the recorded session; anything else is refused. A dataset takes `windows` in place of, or beside, `days`. A whole day is the window `[session open, session close)` from step 2's timing; `bootstrap.py:2275-2276` stops hard-coding 09:15–15:30.
+* **The window.** `ResearchWindow(day, slices)` has one or more half-open `[from, to)` exchange-time slices on one date. Slices are non-overlapping, ordered and inside the recorded session; anything else is refused. A dataset takes `windows` in place of, or beside, `days`. A whole day is the window `[session open, session close)` from step 2's timing; `bootstrap.py@f3fe4431:2275-2276` stops hard-coding 09:15–15:30.
 * **The replay per slice.** `ReplaySpec(session_open=from, session_close=to)` runs once per slice. The view cutoff is the clock, so data after a decision instant is never visible. Data before `from` on the same date is visible (it is the past) and is recorded as used.
 * **Outcome horizons** that reach past the slice's end are marked `censored` and never read.
 * **Gappy data.** `day_coverage` of the slice is recorded, and a gap is never filled.

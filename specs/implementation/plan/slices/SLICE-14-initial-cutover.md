@@ -4,6 +4,8 @@
 
 > **Owner note — 26 November 2026 (where the live content is):** `CFG-R11` is `operations/deployment.py` `continuity_reasons`; the fence rules are `kernel/recovery.py` (step 1's write-once `RouteRetirement` key, routine check 9) and `adapters/lease_store.py`'s write-once records, with `tests/recovery/test_release_continuity.py`. Those files cite this slice by name, so it stays as history (three-question doc test: referenced).
 
+> **Status — 4 December 2026:** Built; the code and `docs/decisions.md` (source repository) are the current truth; kept as the record of the plan. The cutover was then removed (D-015): its `MIG-R*` codes and cutover events are not in the code. The `bootstrap.py` line cited for `compose_migration` is pinned to the commit it was read at (`f3fe4431`, 12 November 2026). Record: [2026-12-04-reality-check](../../consistency/2026-12-04-reality-check.md).
+
 * **Status:** built (2026-11-12): steps 1–2, each recorded "as built" below. Steps 3–5 are void or moved (2026-11-13, server lost; see [SLICE-15](SLICE-15-fresh-start.md)). Proposed 2026-10-30. Every step below began as an outline: by the owner's [standing rules](../../decisions/owner-answers-2026-10-27.md#standing-rules-2026-10-30), each step's exact detail is written just before it is built, then reviewed by two fresh EGM reviewers, built, run twice with the suite, break-checked and recorded "as built".
 
   > **Owner amendment — 19 November 2026 (D-015, OA_NEW `docs/decisions.md`).** No cutover: the installer's cutover commands and this slice's step 1 were removed from the code in `d0133c5`. Kept: step 2's continuity check (`CFG-R11`, `continuity_reasons`) and the kernel's fence rules for `MIGRATION_GENESIS` and `ROLLBACK_CONTINUATION`.
@@ -192,7 +194,7 @@ Legacy's stores are read through the copier's copies, not in place: `at-installe
   1. `CONTINUE_TARGET_STOPPED`: every target unit in reverse `START_ORDER` stopped and verified gone;
   2. `CONTINUE_TARGET_MASKED`: `sudo cutover-root` masks every target unit;
   3. `CONTINUE_CREDENTIALS_REMOVED`: `sudo cutover-root` unlinks every file under `/etc/autonomous-trading/credentials/{kernel,market,observer}/` (never opened or read; missing is done);
-  4. `CONTINUE_RECORDED`: through `compose_migration` (`bootstrap.py:2312-2333`, which itself refuses a claimed ledger, `MIG-R01`), `ROLLBACK_CONTINUATION` unless one with this `cutover_op` exists; `skipped: no ledger` when none;
+  4. `CONTINUE_RECORDED`: through `compose_migration` (`bootstrap.py@f3fe4431:2312-2333`, which itself refuses a claimed ledger, `MIG-R01`), `ROLLBACK_CONTINUATION` unless one with this `cutover_op` exists; `skipped: no ledger` when none;
   5. `CONTINUE_LEASE_RELEASED`: for the account, `cas` from the current lease to `released: abnormal` with the final head, when the current lease names this ledger and is not already `abnormal`;
   6. `CONTINUE_LEGACY_UNMASKED`: `sudo cutover-root` unmasks the legacy rows;
   7. `CONTINUE_LEGACY_RESTARTED` only when the cutover's log has no `CREDENTIAL_ROTATED` `intent`: legacy's recorded set restarted in the reverse of its recorded stop order, each verified active. Otherwise `waiting_for_owner_key` and exit 5: the owner puts the current key in legacy's settings file and starts legacy (the installer never handles a key).
