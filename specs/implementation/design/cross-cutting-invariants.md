@@ -2,6 +2,8 @@
 
 > **Owner note — 25 November 2026 (status, checked against the source repository and the server):** built through its slices and running in analyze mode since 17 November 2026; the design text below is as accepted, with dated amendments where the build changed it. Changed since: `unknown_domain_settlement` is bound `accounting_only` (Q-006 revisited 14 November 2026), not `forbid`.
 
+> **Owner amendment — 4 December 2026 (reality check against the code; record: [2026-12-04-reality-check](../consistency/2026-12-04-reality-check.md)):** In the policy-fields table, `protection.placement`'s bound value is now `stop_on_fill`, the shipped default (D-046, which changes the Q-013 answer; `basket_at_plan` stays an accepted value). Five `risk.` settings were added, all unbound (D-045). No invariant changed.
+
 * **Status:** proposed (package spec). It owns **no module** and creates no package. It states rules every spec and slice must keep.
 * **Precedence:** master README, then ROADMAP, then this file.
 
@@ -54,7 +56,7 @@ This table is the **single register** of refusing fields. PRF-XC-03 is built fro
 | `safety.hold_automatic_actions` | Q-001 | `allowed` | TASK-S06-03 | [protection-and-safety](protection-and-safety.md#permission-matrix-kernelsafetypy) |
 | `protective_independence` | Q-004 | `same_group_only` | TASK-S05-03 | [protection-and-safety](protection-and-safety.md#conflict-relation-kernelsafetypy) |
 | `coordinator.busy_applies_to` | Q-004 | `entries_only` | TASK-S05-06 | [dispatch](dispatch-and-coordination.md#policy-inputs) |
-| `protection.placement` | Q-013 | `basket_at_plan` | TASK-S06-01 | [protection-and-safety](protection-and-safety.md#policy-inputs) |
+| `protection.placement` | Q-013, changed by D-046 | `stop_on_fill` (was `basket_at_plan` until 4 December 2026) | TASK-S06-01 | [protection-and-safety](protection-and-safety.md#policy-inputs) |
 | `protection.stop_order_type` | Q-013 | `trigger_only` (SL-M) | TASK-S06-01 | [protection-and-safety](protection-and-safety.md#policy-inputs) |
 | `reconciliation.unknown_domain_settlement` | Q-006 | `forbid` | TASK-S07-04 | [execution-domain](execution-domain-and-observations.md#domain-attribution-and-combination) |
 | `capacity.count_non_live_obligations` | Q-008 | `count` | TASK-S07-04 | [execution-domain](execution-domain-and-observations.md#policy-inputs) |

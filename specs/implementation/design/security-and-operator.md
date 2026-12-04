@@ -4,6 +4,8 @@
 
 > **Owner amendment — 27 November 2026 (correction):** The owner API's reachability refusal is HTTP 403 `owner_access_refused` (`interfaces/api.py:1400-1404`: no route, or a loopback peer that is not the owner's local user). No `SEC-R02` appears anywhere in `src/`; read this file's `SEC-R02` rows as that refusal.
 
+> **Owner amendment — 4 December 2026 (reality check against the code; record: [2026-12-04-reality-check](../consistency/2026-12-04-reality-check.md)):** A new owner operation, `position_reconcile` (D-044; row added to the catalogue below), with its grant action and the read `at positions`. Its refusals are `REC-R01` to `REC-R09` (`kernel/lifecycle.py`): unknown or closed position (R01), not a recorded whole foreign order on this instrument and account (R02), not toward flat (R03), reconciled before or one of ours (R04), positions book missing, old or incomplete (R05), the broker's net differs from the result (R06), a command on the instrument unfinished (R07), no price or a price that differs from the tradebook (R08), empty justification (R09). Messages to the owner go through OpenAlgo's channels (`operations/messenger.py`, `messaging.*`, D-022, D-023), with the exposure guard (D-043). The `telemetry` disclosure destination is still a name the doors accept (`interfaces/mcp.py`), but the telemetry module is removed, so nothing is sent to it. The standing mandate is D-030.
+
 * **Status:** proposed (package spec), deepened when SLICE-10 started (2026-10-30) from the 45-line stub this file was; revised the same day after the SLICE-10 design review (findings F-1…F-13). Implements accepted master decisions; adds no new ones.
 * **Precedence:** master README, then ROADMAP, then this file. A disagreement is an X item in [master-contradictions](../consistency/master-contradictions.md), never an edit here.
 * **Specified here (exclusive), and where:**
@@ -186,6 +188,7 @@ The catalogue below is the kernel-bound privileged surface. **Fork call:** which
 | `grant_admin` | `authority.issue`, `revoke` | `at grants issue\|revoke` | none | not offered | new (Q-014) |
 | `recovery_advance` | `recovery.advance`, `record_fence` | `at recovery advance\|fence` | none | not offered | new (SLICE-03) |
 | `attempt_resolve` | `lifecycle.resolve_attempt` | `at attempts resolve` | none | not offered | new (Q-007) |
+| `position_reconcile` | `lifecycle.reconcile_position` | `at positions reconcile <position_id> <broker_order_id> --justification [--price P]`; `at positions` lists the ledger's positions (read) | type the broker order ID | not offered | new (D-044, 4 December 2026); refusals `REC-R01` to `REC-R09` |
 
 * **No human entry door, and no human modify door except advice application,** as legacy: the owner command allows cancel and close only (`owner_command.py:53-54`), and the owner's only stop moves came from applied advice (`advice.py@445eb116:968-979`).
 * **Cancel and close arguments** keep legacy's shape (strategy, broker order ID, reason, optional positive finite quantity; `exposure.py:56-66`) and become the typed `CancelRequest` or `CloseRequest` of the execution contracts; the position is found from the broker order ID through `broker_identity`. Admission, the kill matrix and the conflict relation then decide, as for any human principal.

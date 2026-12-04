@@ -57,7 +57,7 @@ Status: **proposed**, non-normative. The canonical, fully commented target tree 
 | `research/rl/*` | [research-rl-custody-promotion](design/research-rl-custody-promotion.md) | I | SLICE-12 | RL environment/lab (`:1154`) |
 | `operations/supervisor.py` | [runtime-isolation-observability-deployment](design/runtime-isolation-observability-deployment.md) | RP | SLICE-11 | — (A03-F4 readers) |
 | `operations/deployment.py`, `backup.py`, `restore.py` | [migration-recovery-rollback-continuity](design/migration-recovery-rollback-continuity.md) | RP | SLICE-11 | Backup/release/restore (`:1159`) |
-| `operations/isolation.py`, `verification.py`, `telemetry.py` | [runtime-isolation-observability-deployment](design/runtime-isolation-observability-deployment.md) | RP | SLICE-11 | Jobs/leases/cgroup containment (`:1156`) |
+| `operations/isolation.py`, `verification.py` (`telemetry.py` was removed on 4 December 2026, review C1.18) | [runtime-isolation-observability-deployment](design/runtime-isolation-observability-deployment.md) | RP | SLICE-11 | Jobs/leases/cgroup containment (`:1156`) |
 | `interfaces/cli.py`, `api.py`, `mcp.py`, `authorization.py` | [security-and-operator](design/security-and-operator.md) | R | SLICE-10 | CLI/MCP/console/frontend (`:1157`) |
 | `operator_ui/*` | [security-and-operator](design/security-and-operator.md) | WC | SLICE-10 | CLI/MCP/console/frontend (`:1157`) |
 | `deploy/install.py`, `deploy/systemd/*` | [runtime-isolation-observability-deployment](design/runtime-isolation-observability-deployment.md) | RP | SLICE-11 | Backup/release/restore (`:1159`) |
@@ -155,7 +155,7 @@ These are files the slices need that README §6 does not list (T-01…T-23). T-0
 | T-75 | `tests/integration/test_kernel_host.py` | SLICE-11 | The kernel host loop (PRF-OPS-01) ([SLICE-11](plan/slices/SLICE-11-packaging-release-supervision.md)) |
 | T-76 | `tests/integration/test_supervisor.py` | SLICE-11 | The supervisor (PRF-OPS-02, -03) ([SLICE-11](plan/slices/SLICE-11-packaging-release-supervision.md)) |
 | T-77 | `tests/contracts/test_rendered_units.py` | SLICE-11 | Rendered units (PRF-CFG-06, PRF-OPS-07) ([SLICE-11](plan/slices/SLICE-11-packaging-release-supervision.md)) |
-| T-78 | `tests/unit/test_telemetry.py` | SLICE-11 | Telemetry (PRF-OPS-06) ([SLICE-11](plan/slices/SLICE-11-packaging-release-supervision.md)) |
+| T-78 | `tests/unit/test_telemetry.py@d16c103a` | SLICE-11 | Telemetry (PRF-OPS-06) ([SLICE-11](plan/slices/SLICE-11-packaging-release-supervision.md)) |
 | T-79 | `deploy/systemd/at.slice` | SLICE-11 | One parent slice for optional work ([SLICE-11](plan/slices/SLICE-11-packaging-release-supervision.md)) |
 | T-80 | `tests/unit/test_custody_ledger.py` | SLICE-12 | Custody (PRF-RES-01) ([SLICE-12](plan/slices/SLICE-12-research-rl-custody-promotion.md)) |
 | T-81 | `tests/unit/test_research_attempts.py` | SLICE-12 | Trials and attempts (PRF-RES-04, -05) ([SLICE-12](plan/slices/SLICE-12-research-rl-custody-promotion.md)) |

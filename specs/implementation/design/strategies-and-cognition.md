@@ -2,6 +2,8 @@
 
 > **Owner note — 25 November 2026 (status, checked against the source repository and the server):** built through its slices and running in analyze mode since 17 November 2026; the design text below is as accepted, with dated amendments where the build changed it. Since written: `cognition/memory.py` and `reflection.py` exist, and the Unix channel and isolation adapters are built; "not built" lines below are history as of 2 November 2026. `ai_buyer_edge` and `at-cognition` are not in the first release. D-024: indicator math on taflow.
 
+> **Owner amendment — 4 December 2026 (reality check against the code; record: [2026-12-04-reality-check](../consistency/2026-12-04-reality-check.md)):** The pause-warning setting is `operations.advisor_pause_warn_minutes` (default 15, POL-032); `operations.telemetry.advisor_pause_warn_minutes` and `operations/telemetry.py` no longer exist, and the minutes go to the cognition `CircuitBook` (`bootstrap.py`). Three cognition keys are spelt with an underscore in the code, not a dot: `cognition.committee_risk_critic`, `cognition.providers_fallback`, `cognition.providers_budgets`. The strategy host waits for `strategies.host.start_at` and is always startable (D-035). The strategy desk, and not adopting OpenScript, is D-033. Replays are composed in `src/autonomous_trading/replay_composition.py`. Legacy is detached (D-039, D-040).
+
 * **Status:** proposed (package spec), deepened from the stub this file was when the SLICE-09 design was written (2026-10-30), together with the [SLICE-09 slice file](../plan/slices/SLICE-09-strategies-and-cognition.md). Not yet reviewed by fresh EGM reviewers; the slice file's cycle does that before step 1 is built. Implements accepted master decisions; adds no new ones. Depth follows slices (`README.md:1133`).
 * **Precedence:** master README, then ROADMAP, then this file. A disagreement is an X item in [master-contradictions](../consistency/master-contradictions.md), never an edit here. The owner's [standing rules](../decisions/owner-answers-2026-10-27.md#standing-rules-2026-10-30) apply: where a choice touches money, legacy's live behaviour at 445eb116 is kept, and the slice file logs it as a **Fork call**.
 * **Specified here (exclusive), and where:**
@@ -246,7 +248,7 @@ A review produced for intent digest `d1` is submitted for an entry whose intent 
 ### Providers and run records (`cognition/providers.py`, `cognition/records.py`)
 
 * **Backends** keep legacy's: `rule`, `http` (an OpenAI-compatible endpoint), `chain`, `replay` (`src/runtime/advisor/backends@445eb116/`). `http` makes one request per call with no in-call retry, except one retry without `response_format` after a 400 (`http.py:698-710`).
-* **Retry-After (POL-032).** A finite hint is honoured in full but never past the session close, recorded as `provider_retry_after_clamped`; a 429 opens the circuit at once; a non-finite hint takes the capped backoff (`http.py:770-795`, `:1055-1076`). A pause longer than `operations.telemetry.advisor_pause_warn_minutes` (approved 15) raises one warning through `operations/telemetry.py`, as legacy's monitor (`monitoring/advisor_availability.py:142`, `:154`; `config/defaults.yaml:1792`).
+* **Retry-After (POL-032).** A finite hint is honoured in full but never past the session close, recorded as `provider_retry_after_clamped`; a 429 opens the circuit at once; a non-finite hint takes the capped backoff (`http.py:770-795`, `:1055-1076`). A pause longer than `operations.advisor_pause_warn_minutes` (approved 15) raises one warning (planned through the telemetry module, which is removed; the cognition `CircuitBook` takes the minutes), as legacy's monitor (`monitoring/advisor_availability.py:142`, `:154`; `config/defaults.yaml:1792`).
 * **Budgets (POL-033).** `cognition.providers.budgets` is `{}`: with no call or amount cap nothing is refused for budget (`src/runtime/advisor/budget.py:131-151`, `:183-186`).
 * **Fallback (POL-036, open).** The chain backend is built; it falls through only on `provider_error`, `timeout`, `backend_error`, `not_configured` or `budget_exhausted` (`chain.py:17-18`, `:112-118`). Whether any blueprint may name it is `cognition.providers.fallback`, a refusing setting: the loader refuses a composition that does not bind it, and the first release binds `inactive`.
 * **A 429 or any provider failure** is recorded as an `unavailable` contribution with status `provider_error`, never as ALLOW or BLOCK (POL-037; `src/runtime/advisor/__init__.py:323-341`).
@@ -328,7 +330,7 @@ Added after the build; the slice files are the record ([SLICE-17](../plan/slices
 | `cognition.providers.budgets` | Provider call and amount caps | `{}` (POL-033) |
 | `cognition.providers.fallback` | Whether a blueprint may name the chain backend | Refusing; first release `inactive` (POL-036 open) |
 | `cognition.committee.risk_critic` | The committee's risk role | Refusing; the only accepted value is `deferred` (POL-035 open) |
-| `operations.telemetry.advisor_pause_warn_minutes` | Warn when a provider pause exceeds this | Approved 15 (POL-032) |
+| `operations.advisor_pause_warn_minutes` (was `operations.telemetry.advisor_pause_warn_minutes` in this plan) | Warn when a provider pause exceeds this | Approved 15 (POL-032) |
 
 ## Reuse evidence
 

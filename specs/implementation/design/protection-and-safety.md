@@ -4,6 +4,8 @@
 
 > **Owner note — 26 November 2026 (status, checked against the source repository and the server):** D-014's 15:13 square-off is proven by simulation (source `tests/replay/test_square_off_day.py`, `test_the_kernel_squares_off_an_open_position_at_1513_and_the_day_ends_flat`: the real kernel, protection loop and ledger against the fake OpenAlgo; a position open from 14:56 exits at 15:13:07, flat at 15:13:30, and the test fails with `session_close: broker`). Live sessions end flat before 15:13 (the 5-trade limit), so no live observation is awaited (ROADMAP item 2).
 
+> **Owner amendment — 4 December 2026 (reality check against the code; record: [2026-12-04-reality-check](../consistency/2026-12-04-reality-check.md)):** (1) The default placement is `stop_on_fill` (D-046, which changes the Q-013 answer): the stop is priced from the real fill and no target order rests at the broker. The basket sections below describe `basket_at_plan`, still an accepted value. (2) A protective fill that leaves the position flat ends the position even inside the entry window, once the entry has filled its whole quantity: the other leg is an orphan and is cancelled, never moved (`kernel/protection.py` `basket_state`, D-043). (3) An orphan's rejected cancel is sent again every 10 s, 6 cancels in all (`CANCEL_RETRY_SECS`, `CANCEL_RETRY_MAX`); this supersedes D-011's "not resent before the hold's release" (D-043). (4) `risk.on_loss_breach: close_positions` makes a loss-limit breach also record `SESSION_CLOSING` `loss_breach`, and the existing square-off closes the positions; unbound or `stop_entries` is the latch alone (D-045). (5) The bound `square_off_time` is 15:23 IST from 7 December 2026 (D-047); the code's omitted-time default stays 15:13 (`contracts/decisions.py` `DEFAULT_SQUARE_OFF_TIME`), so the 15:13 examples below stay valid as examples. (6) The messenger's exposure guard alerts the phone on a short, an order with no position, or a broker-ledger difference; it never sends an order (`operations/exposure_guard.py`, D-043).
+
 * **Status:** proposed (package spec), revised after EGM stages 5–7 ([review](../egm/protection-and-safety/review.md)). Implements accepted master decisions; adds no new ones.
 * **Precedence:** master README, then ROADMAP, then this file. A disagreement is an X item in [master-contradictions](../consistency/master-contradictions.md), never an edit here.
 * **Specified here (exclusive), and where:**
@@ -197,7 +199,7 @@ This section is the authority for the first-release placement ([Q-013 answer](..
 |---|---|---|
 | 1 | `ENDED` | The live order is observed terminal; or the leg was never reached or transport-rejected (escalate `unprotected` once if `q` > 0); or the basket response rejected the leg (escalate `stop_rejected` once for the stop) |
 | 2 | `PENDING` | The entry command is `ADMITTED`, `IN_FLIGHT` or `UNCERTAIN`; or the leg has an order ID whose role is not yet assigned; or `observed` is `None`; or one of the leg's own commands is `ADMITTED`, `IN_FLIGHT`, `UNCERTAIN` or `WORKING` |
-| 3 | `ORPHANED` | The entry window has ended, `q` ≤ 0, and the leg rests: cancel it (escalate `orphan_under_kill` under kill), even under a hold; only a rejected *cancel* of this leg is not resent before the hold's release (owner, 19 November 2026, D-011) |
+| 3 | `ORPHANED` | The entry window has ended, `q` ≤ 0, and the leg rests: cancel it (escalate `orphan_under_kill` under kill), even under a hold; a rejected *cancel* of this leg is sent again every 10 s, 6 cancels in all (D-043, 4 December 2026; it supersedes D-011's "not resent before the hold's release"). Also `ORPHANED` inside the entry window: a protective fill left the position flat and the entry filled its whole quantity (D-043) |
 | 4 | `HELD_BACK` | A hold-bearing failure of this leg is escalated and its hold has not been released (no automatic request until a human releases the hold or acts on the leg) |
 | 5 | `CONFIRMED` | `observed` shows the order resting at the desired level and the desired order quantity |
 | 6 | `DESIRED` | Anything else |
@@ -442,11 +444,12 @@ Protection also records the ledger's `RECONCILIATION_ESCALATED` ([ledger catalog
 | Input | Source | Default |
 |---|---|---|
 | Ladder version and parameters | Bound policy (POL-012) | The approved shipped values in `TrailSettings`; trailing on; only the premium ladder loads |
-| Session-close switch and `square_off_time` | Bound policy (POL-010) | Omitted switch: `square_off`; omitted time: 15:13; a misspelt switch refuses to load |
+| Session-close switch and `square_off_time` | Bound policy (POL-010) | Omitted switch: `square_off`; omitted time: 15:13 (the bound policy says 15:23 from 7 December 2026, D-047); a misspelt switch refuses to load |
 | `risk.max_daily_loss_amount` (optional `risk.max_daily_loss_pct`, `risk.capital`) | Bound policy; [Q-002 answer](../decisions/owner-answers-2026-10-27.md) | None: refusing; first release binds `"3600.00"` (BuyerEdge) |
 | `safety.hold_automatic_actions` | [Q-001 answer](../decisions/owner-answers-2026-10-27.md) | None: refusing; first release binds `allowed` |
 | `protective_independence` | [Q-004 answer](../decisions/owner-answers-2026-10-27.md) | None: refusing; first release binds `same_group_only` |
-| `protection.placement` | [Q-013 answer](../decisions/owner-answers-2026-10-27.md) | None: refusing; first release binds `basket_at_plan` |
+| `protection.placement` | [Q-013 answer](../decisions/owner-answers-2026-10-27.md), changed by D-046 | `stop_on_fill`, the shipped default since 4 December 2026 (superseded: "None: refusing; first release binds `basket_at_plan`"); `basket_at_plan` is the other accepted value, `fill_priced` is refused |
+| `risk.on_loss_breach` | Setting, owner only (D-045) | Unbound, which equals `stop_entries`; `close_positions` also ends the day (`SESSION_CLOSING` `loss_breach`) and the square-off closes the positions |
 | `protection.stop_order_type` (`trigger_only` or `trigger_with_limit`, with its limit offset) | Bound policy; [Q-013 answer](../decisions/owner-answers-2026-10-27.md); legacy sends SL-M, that is `trigger_only` (`orders.py:170`, `:209`) | None: refusing; first release binds `trigger_only` |
 
 A **misspelt** `lifecycle.session_close` value refuses to load, like every other unknown value (A02-F2, `README.md:903`). The owner's X-004 decision of 2026-10-27 ([answers](../decisions/owner-answers-2026-10-27.md)) supersedes POL-010's "misspelt means `square_off`" clause; an omitted value still means `square_off`.

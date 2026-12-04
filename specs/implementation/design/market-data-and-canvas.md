@@ -6,6 +6,8 @@
 
 > **Owner amendment — 27 November 2026 (D-021):** The failure-table row "records retained no longer … none in this slice (retention is SLICE-11)" is superseded: the live market store keeps the newest 10 trading days, an older day is deleted only once its day file is in the bucket with a matching receipt, and a view of a pruned day answers with the pruned-day codes in the source repository's `docs/operations.md` B8 (`view` `CNV-R07`; overlay, compare and annotate `CNV-R06`). The first real prune is Thu 3 December 2026.
 
+> **Owner amendment — 4 December 2026 (reality check against the code; record: [2026-12-04-reality-check](../consistency/2026-12-04-reality-check.md)):** The market port gained `spot_range(view_id, underlying, window_secs)` (`kernel/ports.py`, `market/view.py`) for the fast-market pause (D-045); the store holds the underlying's spot once per `market.poll_interval_secs`, so a window shorter than two polls is refused at load. The market data dated before 24 November 2026 was deleted on the owner's word (D-041), which reverses D-021's "kept forever" for those days only. Costs stay the dated estimate in research (D-037).
+
 * **Status:** proposed (package spec), deepened when SLICE-08 started (2026-10-29) from the stub this file was; reviewed with the [SLICE-08 slice file](../plan/slices/SLICE-08-market-data-and-views.md). Implements accepted master decisions; adds no new ones. Depth follows slices (`README.md:1133`; owner choice recorded in [00-provenance](../00-provenance.md)).
 * **Precedence:** master README, then ROADMAP, then this file. A disagreement is an X item in [master-contradictions](../consistency/master-contradictions.md), never an edit here.
 * **Specified here (exclusive), and where:**
