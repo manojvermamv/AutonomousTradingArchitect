@@ -1,6 +1,13 @@
 # AutonomousTrading — specification and implementation-plan package
 
-* **Status (2026-11-26 UTC):** three releases after the close, on the owner's word: the host update fix (needrestart
+* **Status (2026-12-07 UTC):** every design and slice file was checked against the code at `agentic-desk` `35c05a04`
+  plus FX-R on 7 December 2026 and carries a dated note
+  ([2026-12-07-reality-check](consistency/2026-12-07-reality-check.md); the 4 December pass:
+  [2026-12-04-reality-check](consistency/2026-12-04-reality-check.md)). Since the entries below: entries stop at 15:20
+  and the kernel squares off at 15:23 IST (D-047, superseding the 15:10 cutoff and the 15:13 square-off named below),
+  the stop is placed after the fill (D-046), and the `at` command catalog (D-051). What runs and what is open are
+  written once, in the ROADMAP's [current delivery status](../../ROADMAP.md#current-delivery-status--2026-12-07-utc).
+* **Status (2026-11-26 UTC, history):** three releases after the close, on the owner's word: the host update fix (needrestart
   never restarts `at-*`; Ubuntu's upgrade after the close), then the 15:10 entry cutoff and the `at.slice` limits, then
   an installer fix that lets the bound `envelope.*` values reach the units. The 15:13 square-off is proven by
   simulation. The running release, its build and what is open are written once, in the ROADMAP's
@@ -165,7 +172,7 @@ This package labels its own content **proposed**. A master decision it cites is 
 | Refusing parameter | A policy field with no shipped default; the loader refuses a composition that needs it unbound (REQ-XC-003) |
 | Unresolved attempt | An attempt in `CLAIMED` or `AMBIGUOUS` ([ledger](design/ledger-and-atomic-transaction.md#command-and-attempt-state-machine)) |
 | Unresolved effect | A command in `IN_FLIGHT` or `UNCERTAIN`, or `WORKING` before its completion is observed ([protection spec](design/protection-and-safety.md#conflict-relation-kernelsafetypy)); used by conflicts, ATA-03 flatness and Q-004 |
-| Exposure group | A position together with its resting protective orders: the stop, and under `basket_at_plan` also the target ([protection spec](design/protection-and-safety.md#conflict-relation-kernelsafetypy)) |
+| Exposure group | A position together with its resting protective orders: the stop, and under `basket_at_plan` (no longer the default since D-046, 4 December 2026: `stop_on_fill` places no resting target) also the target ([protection spec](design/protection-and-safety.md#conflict-relation-kernelsafetypy)) |
 | Hypothesis | The Python property-based testing library, used only for the ledger and lifecycle state-machine tests |
 
 ## Legacy-to-target name map (proposed; reuse is conditional on the specs)

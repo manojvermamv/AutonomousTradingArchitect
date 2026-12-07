@@ -4,6 +4,8 @@
 
 > **Owner amendment — 4 December 2026 (reality check against the code; record: [2026-12-04-reality-check](../consistency/2026-12-04-reality-check.md)):** No dispatch rule changed. Two things a reader might look for here live elsewhere: the entry price band and the fast-market pause are checked at admission, not at dispatch (D-045; [intent-to-admission](intent-to-admission.md)); the retry of an orphan's rejected cancel is protection's (D-043; [protection](protection-and-safety.md)). `RESIDUAL_RECORDED`, named in this file, was never built: no such kind is in `resources/events.schema.json`.
 
+> **Owner amendment — 7 December 2026 (reality check against the code at agentic-desk 35c05a04 plus FX-R; record: [2026-12-07-reality-check](../consistency/2026-12-07-reality-check.md)):** No dispatch rule changed; `kernel/coordinator.py` is unchanged since the 4 December check. Corrected in place: the per-verb deadline keys are `dispatch.deadline_ms_entry`, `_cancel`, `_modify` and `_close`; `coordinator.busy_applies_to` ships `entries_only` (D-032); `DSP-R05` (`stopping`) is added to the refusal table; PRF-DSP-03's `RESIDUAL_RECORDED` clause is marked never built. Row 5 is corrected: for an entry it first runs the storage and broker-login gates (`PRT-R06`, D-004), as `kernel/safety.py` `Safety.check` does at both stages. D-049 P1.11's cached broker answer is used only inside admission's ledger write, not at dispatch.
+
 * **Status:** proposed (package spec), revised after EGM stages 5–7 ([review](../egm/dispatch-and-coordination/review.md)). Implements accepted master decisions; adds no new ones.
 * **Precedence:** master README, then ROADMAP, then this file. A disagreement is an X item in [master-contradictions](../consistency/master-contradictions.md), never an edit here.
 * **Specified here (exclusive):** `kernel/coordinator.py` and the read-only `command_status` query. The simulated broker it is tested against is specified with the other broker adapter ([execution-domain spec](execution-domain-and-observations.md#simulated-broker-adapterssimulated_brokerpy)).
@@ -133,7 +135,7 @@ wakes arriving during a pass are merged into one next pass:
 
 on worker return (command_key, attempt_no, result: TransportResult):
     decision = outcome decision for result          # kernel.reservations: reservation_after for rejected legs;
-                                                    # kernel.lifecycle: RESIDUAL_RECORDED for a partly reached entry (never built, 4 Dec 2026)
+                                                    # (superseded: kernel.lifecycle: RESIDUAL_RECORDED for a partly reached entry; never built)
     commit OUTCOME_<CLASS>(command_key, attempt_no, epoch, legs, unassigned_order_ids, reason,
                            raw_digest) with the decision's records, in one transaction
     worker[account] becomes idle
@@ -184,7 +186,7 @@ The coordinator checks, in this order, and records the first failure:
 | 2 | Release | Version comparison | The bound release binding differs from `release_binding_id` | `DSP-R02` (`release_changed`) |
 | 3 | Grant | The admitted grant itself: `authority.recheck(grant_id, verb, account)`; no other grant substitutes | Revoked, expired, or its delegation chain broken | `SES-R03`, `SES-R04`, `SES-R05` |
 | 4 | Session (entries only) | The recorded `session_id` is still `OPEN` | It closed | `SES-R07` |
-| 5 | Safety state | The permission matrix now, in the order kill, hold, latch | Kill, hold or latch forbids this verb and actor | `PRT-R01`, `PRT-R04`, `PRT-R03` |
+| 5 | Safety state | The permission matrix now: for an entry first the storage and broker-login gates (D-004), then kill, hold, latch (superseded: "in the order kill, hold, latch") | A gate refuses an entry, or kill, hold or latch forbids this verb and actor | `PRT-R06` (entries only), `PRT-R01`, `PRT-R04`, `PRT-R03` |
 | 6 | Target (cancel, modify, close) | Admission's effect check (B2) again, against the kernel's latest observation of the account ([polling](execution-domain-and-observations.md#polling)) | The order is no longer open, or the requested remaining quantity (for a modify, the new total − filled) now exceeds the open position | `ADM-R07`; while that observation is older than 60 s (POL-021) the result is **wait** |
 
 * An unrelated ledger append never invalidates a command (`README.md:736`).
@@ -224,6 +226,7 @@ command_status(command_key) -> CommandStatus
 | `DSP-R01` (`deadline_passed`) | The dispatch deadline passed before the claim |
 | `DSP-R02` (`release_changed`) | The bound release changed since admission |
 | `DSP-R04` (`ticket_unbuildable`) | The whole order a close or modify sends could not be built from the ledger and the observation ([SLICE-07 step 4](../plan/slices/SLICE-07-observations-reconciliation-domain.md#step-4--the-openalgo-adapter)) |
+| `DSP-R05` (`stopping`) | The kernel is stopping, or an earlier epoch's admitted entry meets a new start: every `ADMITTED` entry is refused, nothing is sent (`kernel/coordinator.py`; row added 7 December 2026, named in the 25 November note) |
 
 `DSP-R03` is unused: the policy dependency is met by row 4. Row 6 reuses admission's `ADM-R07`; the busy refusal is admission's `ADM-R12`.
 
@@ -254,14 +257,14 @@ The ledger crash points CP-L2…CP-L4 and failure F-L5 apply ([ledger spec](ledg
 
 ## Policy inputs
 
-All are refusing parameters (REQ-XC-003): a composition that leaves one unbound refuses to load.
+All are refusing parameters (REQ-XC-003): a composition that leaves one unbound refuses to load. `coordinator.busy_applies_to` now ships its owner-approved value (D-032).
 
 | Input | Source | Default |
 |---|---|---|
 | `adapter.http_timeout_ms` (total deadline) | Measured (A09-F4) | None: refusing; synthetic in tests |
 | `coordinator.max_pending_per_account` | Measured (A09-F4) | None: refusing; synthetic in tests |
-| `coordinator.busy_applies_to` | [Q-004 answer](../decisions/owner-answers-2026-10-27.md) | None: refusing; first release binds `entries_only` |
-| `dispatch.deadline_ms.<verb>` | [Q-011 answer](../decisions/owner-answers-2026-10-27.md): measured first (TASK-S11-07), then set per verb, longer for cancel and close (`README.md:758`) | None: refusing; synthetic labelled values in tests |
+| `coordinator.busy_applies_to` | [Q-004 answer](../decisions/owner-answers-2026-10-27.md) | `entries_only`, shipped in `resources/defaults.yaml` (D-032) (superseded: "None: refusing; first release binds `entries_only`") |
+| `dispatch.deadline_ms_entry`, `dispatch.deadline_ms_cancel`, `dispatch.deadline_ms_modify`, `dispatch.deadline_ms_close` (superseded: "`dispatch.deadline_ms.<verb>`") | [Q-011 answer](../decisions/owner-answers-2026-10-27.md): measured first (TASK-S11-07), then set per verb, longer for cancel and close (`README.md:758`) | None: refusing; synthetic labelled values in tests |
 
 ## Reuse evidence
 
@@ -295,7 +298,7 @@ Class **T** is an automated test. "Must fail if" names the defect the test must 
 |---|---|---|---|---|
 | PRF-DSP-01 | T | `tests/integration/test_dispatch_revalidation.py` | Rows 1–5: a change between admission and claim gives `DISPATCH_REFUSED` with that row's code, the first failing row wins; an unrelated append does not refuse; a session close does not refuse a cancel | revalidation is skipped |
 | PRF-DSP-02 | T | `tests/integration/test_entry_outcomes.py` | The adapter is called only after `DISPATCH_CLAIMED` is durable; one call per attempt; a scripted `timeout` gives `ambiguous` (SLICE-01) | the adapter is called before the claim |
-| PRF-DSP-03 | T | `tests/recovery/test_crash_boundaries.py` | CP-D1, F-D4, F-D5: readiness rebuilt; a claim gets its published outcome, or `AMBIGUOUS`; a deterministic refusal gives `outcome_refused` without exiting; `LED-R09` exits; a partly rejected two-leg entry commits `reservation_after` and `RESIDUAL_RECORDED` with its outcome; no second call | readiness is persisted separately |
+| PRF-DSP-03 | T | `tests/recovery/test_crash_boundaries.py` | CP-D1, F-D4, F-D5: readiness rebuilt; a claim gets its published outcome, or `AMBIGUOUS`; a deterministic refusal gives `outcome_refused` without exiting; `LED-R09` exits; a partly rejected two-leg entry commits `reservation_after` with its outcome (superseded: "and `RESIDUAL_RECORDED`"; never built); no second call | readiness is persisted separately |
 | PRF-DSP-04 | T | `tests/integration/test_dispatch_revalidation.py` | A conflict or an inert guarding safety check appearing after admission keeps the command waiting; it is sent after it clears, or refused with `DSP-R01` when the deadline timer fires | a conflict refuses at dispatch, or the deadline never fires |
 | PRF-DSP-05 | T | `tests/integration/test_bounded_io.py` | CUJ-DSP-1: B's cancel is sent while A is stalled; F-D6 reports A's age | a global lock blocks B |
 | PRF-DSP-06 | T | `tests/integration/test_bounded_io.py` | CUJ-DSP-3 and F-D3: a timeout gives `ambiguous`; a disconnect creates no cancel | a timeout is retried |

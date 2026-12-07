@@ -1,0 +1,48 @@
+# Reality check of the package against the code, 7 December 2026
+
+* **What this is:** one line per design file and per changed slice: what it specifies, and whether the code still matches. Dated history; it is not updated later. The pass before it: [2026-12-04-reality-check](2026-12-04-reality-check.md).
+* **Checked against:** the source repository (`OA_NEW`, branch `agentic-desk`, commit `35c05a04`) plus the two FX-R commits being merged (`53f522d0`, `ce022362`), and its `docs/decisions.md` (D-042 to D-051).
+* **What changed in the code since 4 December:** D-048 (special sessions stay manual), D-049 (four review fixes that change no limit, and one time-zone constant), D-050 (the night backup's own deadline, the 5-minute copies during the night, research costs for an open leg), D-051 (one `at` command catalog for the CLI, agents, the owner API and MCP), and five review fixes: FX-L (one ledger reader lock), FX-V (backup verification fails on missing or changed data), FX-S (malformed limits refused; `close_positions` with a broker session close refused), FX-P (replay pairs each exit once, each trade its own position), FX-R (a resumed rollback re-checks the quiet market; a cut-off `apply-root` can be retried; a live restore gives the evidence to the ledger's owner).
+* **Precedence is unchanged:** the master README, then ROADMAP, then this package. What runs now is written once, in the ROADMAP's current delivery status.
+* **How each file was checked:** every setting key against `src/autonomous_trading/resources/defaults.yaml` and `src/autonomous_trading/settings/schema.py`; every refusal code (`XXX-Rnn`) and module path against the source tree at `35c05a04`; every event kind against `src/autonomous_trading/resources/events.schema.json`; the statements that carry weight by hand; every cited path and line by the source repository's `doc-audit.py --spec`.
+* **What was changed:** each design file got one dated 7 December amendment below its 4 December one. Wrong text was corrected in place, the old words kept as "superseded". No requirement, proof or question id was removed. Ten slices got one 7 December status line. Several corrections are older gaps the 4 December pass missed; they are marked "older" below.
+
+## Design files
+
+| File | What it specifies | Does the code match? |
+|---|---|---|
+| `configuration-artifacts-release.md` | Settings layers, the bundle manifest, start-up checks, compositions, activation | Mostly. New: FX-S, FX-R (#6, #7), D-051. Older: an unbound `release.license` is reported, not refused; the manifest and check functions are in `operations/deployment.py`, not `bootstrap.py`; no `market.calendar` projection; the messenger also holds the broker key; the real path keys are `ledger.path` and `market.store_path`; `MIGRATED` is a fact, not a state. About 20 rows corrected. Codes 13 of 13 `CFG-R` found |
+| `runtime-isolation-observability-deployment.md` | Processes, the kernel host, isolation, the installer, units | Partly, now fixed. The installer command list was stale; the unit table lacked `at-backup.service` (the night since 1 Dec), `at-ledger-recent`, `at-messenger`, and `at-mcp` (template only, not installed); key names and envelope "refusing" rows were wrong (D-032 ships the owner's values); telemetry leftovers marked removed in 7 places. FX-R #6 and #7 added |
+| `migration-recovery-rollback-continuity.md` | Backup, restore, recovery, the release check; the legacy cutover half | The backup and restore half matches after fixes: D-050, FX-R #8, FX-V, D-051's backup status, the night at the recorded close plus 45 minutes. Older: start-up anchors are only alerted, never refused (marked not built); OpenAlgo's databases are not backed up; the backup log path, the set format `/2`, no restic. The cutover, shadow and import half stays history (D-015, D-040): 14 of 20 codes are cutover history |
+| `security-and-operator.md` | Principals, doors, the operation catalogue, disclosure | Mostly; three drifts fixed: an unknown proxy caller is refused `SEC-R01` (D-049 P1.12); `position_reconcile` takes several orders (D-044 addendum); setting names that never matched the code (`LEGACY_DOORS`, `operator.principals`, the MCP profile keys). New section: the `at` command catalog (D-051). Codes `SEC-R` 22 of 23 found (`SEC-R02` already corrected), `REC-R01` to `R09` all found, operations 17 of 17 |
+| `sessions-authority-lifecycle.md` | Sessions, grants, recovery stages, routine checks | Yes after two older gaps: routine check 9 (no `ROLLBACK_CONTINUATION`) was missing, and `position_reconcile` in the actions-per-stage table. FX-S, D-048 and D-051 noted. Codes 14 of 14, event kinds 28 of 28 |
+| `cross-cutting-invariants.md` | Rules every module keeps, the policy-field table | Invariants match. Older: `reconciliation.unknown_domain_settlement` ships `accounting_only`, not `forbid`; two key names fixed |
+| `ledger-and-atomic-transaction.md` | Events, projections, the atomic commit, reservations | Yes after: the reader lock (FX-L) and one `POSITION_RECONCILED` per order (D-044 addendum). Event kinds 33 of 33 (only `RESIDUAL_RECORDED` absent, already marked never built); the schema still has 67 kinds |
+| `execution-domain-and-observations.md` | Broker domain, observations, reconciliation, foreign orders | Yes after: "one foreign order per command" superseded (D-044 addendum); the broker-login answer read before the ledger write (D-049 P1.11); the simulated broker rejects a cancel of an order that is not open (`26ca22d2`). Older: three defaults D-032 ships |
+| `dispatch-and-coordination.md` | Claim, send, outcome; the coordinator | Yes; `kernel/coordinator.py` unchanged since 4 December. Older: the key is `dispatch.deadline_ms_<verb>`; `busy_applies_to` ships `entries_only`; `DSP-R05 stopping` added to the table; the storage and broker-login gates also run at dispatch for an entry |
+| `protection-and-safety.md` | Stops, the basket, kill and holds, the matrix, the latch, square-off | Mostly. New: FX-S (the refused combination, limit validation), D-049 Q1.1 and P1.11. Older: the latch budget merges `account.limits`; the gates come first in the matrix; three D-032 defaults. Still true: D-043's retry (10 s, 6 cancels), D-045, D-046, D-047 (15:20, 15:23; the code's `DEFAULT_SQUARE_OFF_TIME` is still 15:13 for research) |
+| `intent-to-admission.md` | Intent, the planner, admission checks | Yes. The check order matches `kernel/admission.py`. New: FX-S (a malformed account limit stops entries as `ADM-R13` `account_limits_unreadable`), D-049 P1.11 and P1.8 |
+| `strategies-and-cognition.md` | Registry, the strategy host, BuyerEdge, AI providers | Mostly. Three cognition keys use an underscore in the code (fixed in 6 places). New: `STR-R17` (D-049 P2.10), `at strategy list` and `at strategy lock-check` (D-051). BuyerEdge's own 15:10 and 15:13 gate nothing; the kernel's 15:20 and 15:23 do |
+| `research-rl-custody-promotion.md` | Replay, custody, promotion, RL | Yes after: three places still said `bootstrap.py` builds the replay (now `replay_composition.py`); FX-P; offline `at replay run\|status\|backup\|restore`; D-050 P3.5 |
+| `market-data-and-canvas.md` | The market store, views, the market port, the Canvas | Yes for the store, views and the 10-day prune. The Canvas is a library nothing imports (no host, unit or renderer): now labelled so. `at market day` refuses the live store. The first automatic prune is due 8 December 2026 (the 3 December deletion was D-041's one-off act) |
+
+## Slice files
+
+Every slice is still built. Ten slices got a 7 December status line: 02 (FX-L), 03 (D-048, FX-S), 04 (FX-S, D-049), 06 (D-049 Q1.1, FX-S), 07 (D-044 addendum), 08 (`at market day`, the prune date), 09 (`STR-R17`, D-051), 10 (D-051, D-049 P1.12), 11 (D-050, FX-V, FX-R, D-051), 12 (FX-P, D-050, offline replay). Slices 01, 05 and 13 to 18 had no change since 4 December.
+
+## Other files of the package
+
+* The package README: a 7 December status entry; the glossary row "Exposure group" now says `basket_at_plan` is no longer the default (D-046).
+* The module index: rows for the D-051 command modules and for the top-level `offline_replay.py`, `offline_archive.py` and `replay_composition.py`.
+* The policy inventory: POL-032's owner column named `operations.telemetry` (removed); now `operations.advisor_pause_warn_minutes`.
+* The owner answers: Q-013's answer carries the D-046 change.
+
+## Not fixed in this pass
+
+1. **The master README** (protected) was not touched. It still names telemetry as a planned interface and has no word on the command catalog. A dated owner note there is the owner's call.
+2. **No file was archived.** SLICE-13 and SLICE-14 describe code D-015 removed, but live source files still cite them by name (`kernel/recovery.py`, `kernel/ledger/store.py`, `deploy/install.py` among others) and the package links them from about 30 places; they stay as labelled history, as the 25 November note decided. The cutover half of the migration design stays for the same reason.
+3. **Three code docstrings are stale** (source repository, not this package): `strategies/commands.py`, `interfaces/inventory_commands.py` and the settings read commands say "not registered yet", but `interfaces/command_domains.py` registers them.
+4. **The backup's exclusion list** still names `telemetry` (`operations/backup.py` `EXCLUDED`). Harmless; noted.
+5. **The settings contract's list of field kinds** is incomplete (the schema also has `limit_*`, `text_list`, `section` and others). Not rewritten.
+6. **FX-R's tests** are not cited by name: they are not on `agentic-desk` at `35c05a04`.
+7. **The delivery plan, traceability and the test strategy** were not walked line by line.

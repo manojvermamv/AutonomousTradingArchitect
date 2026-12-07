@@ -4,6 +4,8 @@
 
 > **Status — 4 December 2026:** Built; the code and `docs/decisions.md` (source repository) are the current truth; kept as the record of the plan. Record: [2026-12-04-reality-check](../../consistency/2026-12-04-reality-check.md).
 
+> **Status — 7 December 2026:** Still built; checked against the code at `agentic-desk` `35c05a04` plus FX-R. Since 4 December: the ledger reader holds one lock for each read transaction and snapshot, so threads sharing a reader never nest or end each other's transaction (FX-L, `src/autonomous_trading/kernel/ledger/store.py`). Record: [2026-12-07-reality-check](../../consistency/2026-12-07-reality-check.md).
+
 * **Status:** proposed; reviewed by fresh EGM design and implementation-readiness reviewers ([review](../../egm/plan/review.md#slice-02-review-2026-10-27)). Built once on 2026-10-27 in a local repository (commit `b1c4002`, branch `slice-02`): 78 tests passed, including SLICE-01's, and every break check failed as required. That is a build record, not production acceptance.
 * **Precedence:** the master README, then the master ROADMAP, then this package. This slice adds no decision; where it fills a gap the specs leave, the choice is named here and is engineering, not money policy.
 * **Phase:** master Phase 1 (D04 and the ledger rules "in isolated target slices", `README.md:1181`). It adds no gate.

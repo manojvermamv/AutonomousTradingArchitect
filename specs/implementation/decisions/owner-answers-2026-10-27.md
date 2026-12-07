@@ -19,7 +19,7 @@
 | Q-010 | Revoking a standing binding mid-session refuses new entries at once; open positions stay protected | `binding.revocation_effect: stop_entries` |
 | Q-011 | Dispatch deadlines are measured first (TASK-S11-07), then set per verb, with longer deadlines for cancel and close; tests use labelled synthetic values | `dispatch.deadline_ms.<verb>`: measured |
 | Q-012 | A timed-out cancel, modify or close takes its domain from its target order's recorded domain (option A); entries stay under Q-007 | rule in the execution-domain spec |
-| Q-013 | Protection is placed as legacy does: entry, SL-M stop and LIMIT target in one basket at plan prices | `protection.placement: basket_at_plan`; `protection.stop_order_type: trigger_only` |
+| Q-013 | Protection is placed as legacy does: entry, SL-M stop and LIMIT target in one basket at plan prices | `protection.placement: basket_at_plan`; `protection.stop_order_type: trigger_only`. **Changed 4 December 2026 by D-046** (source `docs/decisions.md`): the shipped default and the server's value is `stop_on_fill`; `basket_at_plan` stays an accepted value |
 | Q-014 | The owner **and** delegated human principals holding the named grant may use the kill exceptions (cancel, close), `kill_release`, `latch_unlock` and `pause_clear`. This supersedes the "authenticated owner only" wording of POL-002 and POL-004 | grant actions, per principal |
 | Q-015 | Every loss limit is configurable per account; none is hard-coded. The value of `account.max_worst_case_loss` is set in the account's config at deployment | `account.max_worst_case_loss`: per-account config |
 | Q-016 | Foreign broker activity is recorded and raises an operator alert; nothing else changes | `reconciliation.foreign_response: escalate` |
