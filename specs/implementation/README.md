@@ -1,6 +1,12 @@
 # AutonomousTrading — specification and implementation-plan package
 
-* **Status (2026-12-07 UTC):** every design and slice file was checked against the code at `agentic-desk` `35c05a04`
+* **Status (2026-12-08 UTC):** the files the 8 December code changed carry a dated 8 December amendment
+  ([2026-12-08-reality-check](consistency/2026-12-08-reality-check.md)): the market writer's failed commit and
+  per-poll coverage (E-35 #9, #10), the kernel host's wake after an early-ended pass (E-35 #16), the owner launcher
+  `/usr/local/bin/at`, the bootstrap copy at every stage, the work probe's 60-minute window, the human CLI
+  (`interfaces/terminal.py`), and D-052 (the worker score rounded). All of it, D-052 included, was released 8 December 2026 in `20261208T110217Z-5b873094e16b` (from `a5e3ff4d`), with a new binding and a mandate re-sign. What runs
+  and what is open: the ROADMAP's [current delivery status](../../ROADMAP.md#current-delivery-status--2026-12-08-utc).
+* **Status (2026-12-07 UTC, history):** every design and slice file was checked against the code at `agentic-desk` `35c05a04`
   plus FX-R on 7 December 2026 and carries a dated note
   ([2026-12-07-reality-check](consistency/2026-12-07-reality-check.md); the 4 December pass:
   [2026-12-04-reality-check](consistency/2026-12-04-reality-check.md)). Since the entries below: entries stop at 15:20
