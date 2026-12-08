@@ -24,7 +24,7 @@ Implemented, committed and pushed as source `b88014e` (`agentic-desk`), with thi
 <a id="current-delivery-status--2026-11-30-utc"></a>
 <a id="current-delivery-status--2026-12-03-utc"></a>
 <a id="current-delivery-status--2026-12-07-utc"></a>
-## Current delivery status — 2026-12-08 UTC (evening)
+## Current delivery status — 2026-12-08 UTC
 
 **8 December 2026, evening (a fresh install, on the owner's words "clean release and re-sign … fresh install, restore").** Running now: release `20261208T173804Z-f3f6eba8e7e5` (built from the source repository's `9c647e7`), installed fresh: the old install moved aside on the same host (nothing deleted), the stores restored from the bucket (the ledger equal to the local copy, 7,626 events, the same hash), fenced and advanced; CONVERGED, kernel `OPERATING`, flat, OpenAlgo in analyze mode; the standing mandate re-signed as `mandate-binding-20261208-174049-buyer-edge` (settings digest `d1c57283…` and buyer_edge `7a0df543…` unchanged). It carries D-053 (two install modes, hardened by default; simple mode analyze and replay only; the portable process and identity seams; backup to any S3 store or a folder), the fresh-host installer (R-05), the readers' boot wait (R-04), `at ok`, and two fixes the fresh install found (the restore's folder owners; the supervisor's first publication after a restart). Simple mode is proven by tests only. The specification files these change are not yet amended (next session).
 
