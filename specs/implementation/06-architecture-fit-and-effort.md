@@ -1,5 +1,7 @@
 # Architecture fit, effort and upkeep
 
+> **Amendment 9 December 2026 (checked against agentic-desk c1fb855; record: [2026-12-09-reality-check](consistency/2026-12-09-reality-check.md)):** The row "Analyze versus live: OpenAlgo's mode; never gates a send" below holds for hardened mode. In D-053's simple mode (analyze and replay only) the kernel refuses to open a session and refuses new entries while OpenAlgo says live or cannot say (`bootstrap.py` `simple_mode_gate`); exits are never gated.
+
 * **Status:** proposed guidance (evidence class **D**, recommendation). It mints no decision ID and changes no accepted decision; where it disagrees with the [master README](../../README.md) or [ROADMAP](../../ROADMAP.md), they win.
 * **Written:** 2026-10-27, against ATA `claude/spec-implementation-package` at `311571e` (master README §5, §7 and the [delivery plan](plan/delivery-plan.md)).
 * **Purpose:** one place to answer "which hybrid architecture fits first", "how much work is it" and "what must I know" before weighing a new pattern, framework or agent design.

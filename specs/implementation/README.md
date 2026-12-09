@@ -1,6 +1,7 @@
 # AutonomousTrading — specification and implementation-plan package
 
-* **Status (2026-12-08 UTC):** the files the 8 December code changed carry a dated 8 December amendment
+* **Status (2026-12-09 UTC):** the package was checked against `agentic-desk` `c1fb855`; the files the code since 8 December contradicts (12 of the 13 design specs, 12 slice files, the module index, the architecture-fit guide and the master README's deployment section) carry a dated 9 December amendment ([2026-12-09-reality-check](consistency/2026-12-09-reality-check.md)): D-053 (two install modes, hardened by default; simple mode analyze and replay only; the `platform/` seams), `at ok`, the fresh-host installer (R-05), the readers' boot wait (R-02), the two fixes from the 8 December fresh install and the 9 December review fixes (MON-2, MON-3, OPE-1 to OPE-4, INT-1 to INT-9). The 9 December fixes are pushed, not released. SLICE-13 and SLICE-14 moved to [plan/history/](plan/history/) with a pointer left at each old path. What runs and what is open: the ROADMAP's [current delivery status](../../ROADMAP.md#current-delivery-status--2026-12-08-utc).
+* **Status (2026-12-08 UTC, history):** the files the 8 December code changed carry a dated 8 December amendment
   ([2026-12-08-reality-check](consistency/2026-12-08-reality-check.md)): the market writer's failed commit and
   per-poll coverage (E-35 #9, #10), the kernel host's wake after an early-ended pass (E-35 #16), the owner launcher
   `/usr/local/bin/at`, the bootstrap copy at every stage, the work probe's 60-minute window, the human CLI
@@ -87,6 +88,7 @@
 | [traceability.md](traceability.md) | Requirement key → decision → module → spec → task → proof (generated) | proposed |
 | [design/](design/) | 13 full-depth specs, 1 cross-cutting invariants file | proposed |
 | [plan/delivery-plan.md](plan/delivery-plan.md) | the slices (SLICE-01 to SLICE-18) inside the master phases, plus the task index | built (SLICE-14 replaced by SLICE-15) |
+| [plan/history/](plan/history/) | Slice files fully superseded (SLICE-13, SLICE-14; moved 9 December 2026, a one-line pointer left at each old path) | history |
 | [plan/slices/SLICE-01-disarmed-financial-core.md](plan/slices/SLICE-01-disarmed-financial-core.md) | First slice, prepared for execution | proposed |
 | [tests/test-strategy.md](tests/test-strategy.md) | Proof classes, A08 rules, fault injection, coverage map | proposed |
 | [decisions/owner-questions.md](decisions/owner-questions.md) | Owner questions (Q-nnn) with their dependent tasks | answered 2026-10-27 |
@@ -134,7 +136,7 @@ This package labels its own content **proposed**. A master decision it cites is 
 | ID family | Meaning | Owner |
 |---|---|---|
 | D01–D16, A01-Fn … A10-Fn, Combined-F1–F6, AUD-01–05, ATA-01–09 | Accepted (or dispositioned) master decisions | Master README/ROADMAP |
-| D-001 … D-024 | The owner's decisions during the build (from 17 November 2026), not the master's D01–D16 | OA_NEW `docs/decisions.md` |
+| D-001 … D-053 | The owner's decisions during the build (from 17 November 2026), not the master's D01–D16 | OA_NEW `docs/decisions.md` |
 | F1–F9 | Legacy defects found by the 24 Oct audit (`README.md:195-205`) | Master |
 | POL-nnn | Proposed README §9 policy row (staging) | This package |
 | REQ-XXX-nnn | Requirement key: a pointer to a decision or POL row; three-letter domain codes (LED, SES, ADM, DSP, DOM, PRT, XC, MKT, STR, RES, SEC, CFG, OPS, MIG) | This package |

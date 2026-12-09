@@ -4,6 +4,8 @@ Status: **proposed**, non-normative. The canonical, fully commented target tree 
 
 > **Owner amendment — 27 November 2026:** Modules built after this index was derived and not listed in it: `operations/messenger.py` and `adapters/openalgo_messaging.py` (D-022), `operations/trade_alerts.py` (D-023), `indicators/` (D-024) and `adapters/object_store.py` (the backup's S3 client, D-017). This file stays the staged derivation; the source tree is the record.
 
+> **Amendment 9 December 2026 (checked against agentic-desk c1fb855; record: [2026-12-09-reality-check](consistency/2026-12-09-reality-check.md)):** Modules added since (D-053 and 8 December 2026), none in README §6: `platform/fs.py` (the file helpers), `platform/home.py` (`AT_HOME`, `install_mode`), `platform/identity.py` (peercred or token), `platform/process.py` (the process seam), `platform/runner.py` (simple mode's supervisor), `platform/quickstart.py` (`at quickstart`), `operations/ok.py` (`at ok`), `settings/derived.py` (derived policy digests, simple mode), `resources/simple.yaml` (simple mode's layer); `operations/process_plan.py` now also holds the units' restart and timer rules as data. The release installs `deploy/host/at-trading-work-probe`. Specified in the [runtime](design/runtime-isolation-observability-deployment.md), [security](design/security-and-operator.md) and [configuration](design/configuration-artifacts-release.md) amendments of the same date.
+
 ## Columns
 
 | Column | Meaning |
