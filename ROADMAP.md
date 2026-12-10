@@ -9,10 +9,11 @@ repository (`AutonomousTrading`, branch `agentic-desk`, head `eaae6632`, level o
 (D-001 to D-054), its local `HANDOFF.md` (10 December, about 18:00 IST), the 10 December owner report and the
 register `.workspace/blocker-register.md`. All trading so far is in OpenAlgo's analyze mode: no real money has moved.*
 
-**Running.** Release `20261209T132749Z-2709969f2346`, built from `2f03cb87`, released 9 December 2026 at 18:58 IST on
-the owner's word. Hardened mode (D-053) on the one Ubuntu cloud server. CONVERGED, kernel `OPERATING`, flat, no
-restart on 10 December, `at ok` OK, `health.sh` clean. The rollback target is `20261208T173804Z-f3f6eba8e7e5`. The
-standing mandate `mandate-binding-20261208-174049-buyer-edge` (settings digest `d1c572830acc…`) covers 11 December.
+**Running.** Release `20261210T140707Z-cbc4af8f1a19`, built from `67cdf778`, released 10 December 2026 at 19:37 IST
+on the owner's word ("After above release on server and if need resign mandate"). Hardened mode (D-053) on the one
+Ubuntu cloud server. CONVERGED, kernel `OPERATING`, flat, `at ok` OK, `health.sh` clean. The rollback target is
+`20261209T132749Z-2709969f2346`. The standing mandate `mandate-binding-20261208-174049-buyer-edge` (settings digest
+`d1c572830acc…`, equal for the new release: no re-sign) covers 11 December.
 Trading settings are unchanged since 4 December: entries stop at 15:20 and the kernel squares off at 15:23 IST
 (D-047); the stop is placed after the fill, `stop_on_fill` (D-046); the close follows OpenAlgo's 15:40. Phone
 messages go through OpenAlgo's Telegram channel, with the exposure guard (D-043). The night backup is the program's
@@ -21,8 +22,10 @@ own automated job; `at ok` and `health.sh` flag a failed one.
 **Last session (10 December).** 5 trades, +945.75 rupees before charges, 332.12 charges, about +613.63 after; 4 exits
 at the trailed stop, 1 at the 15:23 square-off; the 5-trade limit refused 62 later signals; no hold.
 
-**Built since the running release, not released** (28 commits, `2f03cb87..eaae6632`; each runs only in tests until
-released):
+**Released on 10 December 2026 in `20261210T140707Z-cbc4af8f1a19`** (the work below, `2f03cb87..67cdf778`; R-05 went
+on that evening: the profile sections, the credentials folder's mode, `polkitd` and the kept `systemctl` error were
+fixed, and the clean-install rehearsal now starts the services; it stops only on systemd credentials in an
+unprivileged container, R-05 open):
 
 | Work | What it is | Commits | Proof so far |
 |---|---|---|---|
