@@ -10,7 +10,7 @@
 
 > **Amendment 9 December 2026 (checked against agentic-desk c1fb855; record: [2026-12-09-reality-check](../consistency/2026-12-09-reality-check.md)):** Research workers (isolated work) stay hardened-only (D-053). In simple mode `research/jobs.py` reads only the process backend's state of the worker's unit and, with no backend, refuses ("isolated work needs hardened mode"); the slice check is skipped (no slice exists), a weaker fence written down in D-053. The custody file lock now goes through `platform/fs.py`; no behaviour changed.
 
-* **Status:** proposed (package spec), deepened from the stub this file was when the SLICE-12 design was written (2026-10-30), together with the [SLICE-12 slice file](../plan/slices/SLICE-12-research-rl-custody-promotion.md). Not yet reviewed by fresh EGM reviewers; the slice file's cycle does that before step 1 is built. Implements accepted master decisions; adds no new ones. Depth follows slices (`README.md:1133`).
+* **Status:** proposed (package spec), deepened from the stub this file was when the SLICE-12 design was written (2026-10-30), together with the [SLICE-12 slice file](../plan/history/SLICE-12-research-rl-custody-promotion.md). Not yet reviewed by fresh EGM reviewers; the slice file's cycle does that before step 1 is built. Implements accepted master decisions; adds no new ones. Depth follows slices (`README.md:1133`).
 * **Precedence:** master README, then ROADMAP, then this file. A disagreement is an X item in [master-contradictions](../consistency/master-contradictions.md), never an edit here. The owner's [standing rules](../decisions/owner-answers-2026-10-27.md#standing-rules-2026-10-30) apply: where a choice touches money or a promotion gate (what a candidate must prove before it may trade, custody consumption, the statistics of the gate), legacy's behaviour at 445eb116 is kept, and the slice file logs it as a **Fork call**.
 * **Specified here (exclusive), and where:**
 
@@ -336,7 +336,7 @@ An evaluation finds three closed trades whose advisor lineage is incomplete. It 
 
 ### Windowed research and the twin's candidate (SLICE-16, SLICE-17; as built 2026-11-14)
 
-Added after the build; the slice files are the record ([SLICE-16 step 5](../plan/slices/SLICE-16-start-at-any-time.md#step-5--windowed-research), [SLICE-17](../plan/slices/SLICE-17-ai-twin-of-buyer-edge.md)).
+Added after the build; the slice files are the record ([SLICE-16 step 5](../plan/history/SLICE-16-start-at-any-time.md#step-5--windowed-research), [SLICE-17](../plan/slices/SLICE-17-ai-twin-of-buyer-edge.md)).
 
 * **Windows** (`research/windows.py`): `ResearchWindow(day, slices)` holds one or more half-open `[from, to)` exchange-time slices on one date, ordered, non-overlapping and inside the recorded session; anything else is refused. A dataset takes `windows` in place of, or beside, `days`.
 * **No look-ahead.** Each slice replays with `ReplaySpec(session_open=from, session_close=to)`; the view cutoff is the clock, a horizon past the slice's end is `censored` and never read, and a gap is never filled.
@@ -436,5 +436,5 @@ Added after the build; the slice files are the record ([SLICE-16 step 5](../plan
 | SLICE-10 | The operator commands for promotion, approval, mode switching, witness grants and lineage repair (this slice proves the kernel side with in-test principals) | (SLICE-10's) |
 | SLICE-07 | The simulated broker's `RuleResponder` seam | (PRF-DSP-12, script part) |
 | SLICE-11 | The participant contract (render and refuse), `at.slice`, research storage classes, the restore that calls custody reconciliation | (PRF-CFG-06) |
-| SLICE-12 | Everything in this file, in the [slice file's steps](../plan/slices/SLICE-12-research-rl-custody-promotion.md#steps) | PRF-RES-01…14; PRF-DSP-12 (rule part) |
+| SLICE-12 | Everything in this file, in the [slice file's steps](../plan/history/SLICE-12-research-rl-custody-promotion.md#steps) | PRF-RES-01…14; PRF-DSP-12 (rule part) |
 | SLICE-13/14 | Importing the deployed custody chain and trial records, with POL-039's holdout | REQ-RES-016 at migration |

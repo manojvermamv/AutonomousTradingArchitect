@@ -3,6 +3,7 @@
 * **Status:** proposed.
 * **Precedence:** master README, then ROADMAP, then this file. The method is the master's accepted A08 decisions (`README.md:1205-1215`); this file only applies them to the package's proofs.
 * **Scope:** the target repository's `tests/` tree (README §6, `README.md:1101-1121`) and the package's proof IDs (`PRF-*`).
+* **Amendment 10 December 2026 (checked against agentic-desk eaae6632):** the proofs are built and run in the source repository's `tests/` tree (`unit/`, `integration/`, `contracts/`, `recovery/`, `isolation/`, `replay/`, with `fakes/`, `fixtures/` and `baselines/`). Hypothesis is no longer planned: it is the test extra in `pyproject.toml` (`hypothesis>=6.100`). Its rule-based state machine is used only for the ledger (`tests/unit/test_ledger_invariants.py` `LedgerMachine`), as the rule below says; plain property tests (`@given`) are also used outside it, for research windows (`tests/unit/test_research_windows.py`). The 10 December 2026 changes are proved by `tests/unit/test_d053_mode_gate.py` (simple mode holds the system's own exits), `tests/unit/test_exposure_guard.py` and `tests/unit/test_protection_basket.py` (the guard leaves out an in-flight entry order, never its legs), `tests/unit/test_host_checks.py` and `tests/unit/test_ok.py` (D-054's host notes change no verdict), and `tests/unit/test_install_host_ids.py` (stage fills `operator.owner` and `operator.kernel.release` only when empty).
 
 ## Proof classes and status
 

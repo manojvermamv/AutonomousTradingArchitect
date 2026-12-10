@@ -1,5 +1,7 @@
 # SLICE-14 — Initial cutover
 
+> **Status — 10 December 2026 (plan against reality: the code at `agentic-desk` `eaae6632` and its git log, the register and `docs/decisions.md`; record: [2026-12-10-plan-reality-check](../../consistency/2026-12-10-plan-reality-check.md)):** **Dropped.** Steps 1–2 were built (`cbacf4df`, `99723867`, 12 November 2026; `e1ed9b72`, 16 November) and the cutover was removed by D-015 (`d0133c52`, 19 November). What survives: `CFG-R11` and the fence rules. Already in history.
+
 > **Owner note — 25 November 2026 (status, checked against the source repository and the server):** Superseded by D-015 (19 November 2026): there is no cutover. Still in use: `CFG-R11` (`continuity_reasons`) and the fence rules. The rest is history.
 
 > **Owner note — 26 November 2026 (where the live content is):** `CFG-R11` is `operations/deployment.py` `continuity_reasons`; the fence rules are `kernel/recovery.py` (step 1's write-once `RouteRetirement` key, routine check 9) and `adapters/lease_store.py`'s write-once records, with `tests/recovery/test_release_continuity.py`. Those files cite this slice by name, so it stays as history (three-question doc test: referenced).

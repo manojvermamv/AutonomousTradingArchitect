@@ -1,5 +1,7 @@
 # EGM working records (process; not on the reading path)
 
+> **Status — 10 December 2026:** **Finished history.** Every review here ended by 4 November 2026; every spec and slice it reviewed is built (record: [2026-12-10-plan-reality-check](../consistency/2026-12-10-plan-reality-check.md)). Read the code, `docs/decisions.md` and the design specs' dated amendments for the current truth. Kept in place: the folder is already off the reading path.
+
 These files record how the package was stress-tested with the Elephant-Goldfish Model (EGM plugin `0.1.0`). They are process evidence. They are not requirements and do not count as decisions.
 
 ## How EGM was applied in this run

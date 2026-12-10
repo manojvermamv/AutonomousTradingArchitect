@@ -1,5 +1,59 @@
 # Roadmap
 
+<a id="current-status"></a>
+## Current status (10 December 2026)
+
+*This section is rewritten in place at each update; it is the one place in the specification that says what runs and
+what is open. Everything below it is dated history. Read on 10 December 2026, after the close, from the source
+repository (`AutonomousTrading`, branch `agentic-desk`, head `eaae6632`, level on GitHub), its `docs/decisions.md`
+(D-001 to D-054), its local `HANDOFF.md` (10 December, about 18:00 IST), the 10 December owner report and the
+register `.workspace/blocker-register.md`. All trading so far is in OpenAlgo's analyze mode: no real money has moved.*
+
+**Running.** Release `20261209T132749Z-2709969f2346`, built from `2f03cb87`, released 9 December 2026 at 18:58 IST on
+the owner's word. Hardened mode (D-053) on the one Ubuntu cloud server. CONVERGED, kernel `OPERATING`, flat, no
+restart on 10 December, `at ok` OK, `health.sh` clean. The rollback target is `20261208T173804Z-f3f6eba8e7e5`. The
+standing mandate `mandate-binding-20261208-174049-buyer-edge` (settings digest `d1c572830acc…`) covers 11 December.
+Trading settings are unchanged since 4 December: entries stop at 15:20 and the kernel squares off at 15:23 IST
+(D-047); the stop is placed after the fill, `stop_on_fill` (D-046); the close follows OpenAlgo's 15:40. Phone
+messages go through OpenAlgo's Telegram channel, with the exposure guard (D-043). The night backup is the program's
+own automated job; `at ok` and `health.sh` flag a failed one.
+
+**Last session (10 December).** 5 trades, +945.75 rupees before charges, 332.12 charges, about +613.63 after; 4 exits
+at the trailed stop, 1 at the 15:23 square-off; the 5-trade limit refused 62 later signals; no hold.
+
+**Built since the running release, not released** (28 commits, `2f03cb87..eaae6632`; each runs only in tests until
+released):
+
+| Work | What it is | Commits | Proof so far |
+|---|---|---|---|
+| R-09 | The owner's 9 December answers: simple mode holds its own exits while OpenAlgo says live or cannot say (MON-1); the leftover-order alert leaves out only an in-flight entry's own order, never its stop or target (OPE-5, corrected before release); the reconcile proof for several broker orders (E-33 (1)); a weekly Windows CI run (TOO-6, live on GitHub) | `88370118`, `a2cd0899`, `dd133327`, `2ff32334`, `838c3e22` | tests on the PC and the server; the 4 December case replayed through the real ledger |
+| D-054 host work (register R-10, closed) | Hardened mode on any Linux host with systemd: the cloud server, a Linux PC, or WSL2 Ubuntu on a Windows PC, one trading host at a time per broker account. The ops scripts reach the host three ways (`AT_SERVER`: an ssh name, `local`, `wsl:<distro>`); `at ok` shows "This machine" notes and `health.sh` a host block, both information only; the installer's host files pinned; `deploy.sh first-install` names every missing step; guide 01 speaks of "the host" and adds the runbook "Moving the trading host" (never run); guides/02 section 8.9 is the owner's WSL2 checklist (not verified) | between `df6d512a` and `4d8752be` | 813 targeted tests passed on the server; a separate build review found 4 blocking issues, all fixed test-first |
+| R-05 progress | The clean-install rehearsal (a clean Ubuntu 24.04 container with systemd, stand-ins only) ran on the server and now boots systemd, runs guide 01 section 3 whole, and builds and stages the release. The example profile now carries the operator and observer sections with ids left out; `stage` fills the owner from `SUDO_USER` and `operator.kernel.release` from the staged bundle's digest. A sixth run's fault (the credentials folder's mode) is fixed in guide 01 section 3.6 | `5bc103aa`, `06aaa5d3` to `5eb62556`, `557ebae9`, `5b46d2b8`, `eaae6632` | verified (sandbox) up to `stage`; a run after the last three commits is not recorded |
+
+**Open, by register row** (89 open of 193 on 10 December, 0 overdue; the live list is the register and the newest
+owner report's "Remaining", not this table):
+
+| Row | What is open | Who | Next |
+|---|---|---|---|
+| R-09, R-10 | Release R-09 and the D-054 host work | owner's word | after the 11 December close: `deploy.sh after-close --dry-run` (the mandate digest should not move), then for real; then `office-feed-install.sh upgrade` |
+| R-05 | A fresh host needs no hand step the host can tell | agent | rerun the rehearsal; pass: a clean container reaches `at holds status` with only the owner's decisions typed (review 14 December) |
+| R-09 (last item) | Simple mode against the server's real OpenAlgo | agent | after a close, in a throwaway `AT_HOME`, never placing orders |
+| W-01 to W-70 | The whole-project review of 10 December: 70 findings (10 before real money, 30 should fix, 30 minor); none fixed yet except W-32's checklist rule (`eaae6632`) | agent, owner | start with the 10 "before real money" rows (review 21 December), first W-01 (after a kernel crash the restart usually waits for the owner) |
+| R-11, R-12, R-13 | A command that retires a trading host; the build review's small follow-ups; the rehearsal on the release checklist | agent | R-11 before any host move; R-12 after R-05; R-13 once R-05 passes |
+| C-06 | The NSE holiday list for the new year | agent | reread NSE's page in December (review 15 December) |
+| E-32, E-39 | Risk-switch values (all off, D-045); two positions on one instrument | owner | decide after more sessions; build E-39 before real money |
+| E-40 to E-45 | WSL2 on the office PC: install, practice session, PC events, backup drills, any real key, the clock tolerance (D-054) | owner | only when the owner wants the PC as a second host |
+| E-34, E-36, E-04, M-10, E-21 | Other owner rows (E-36: console, MCP, cognition) | owner | see the register |
+
+**Not verified anywhere yet:** hardened mode on WSL2 or a Linux PC (the `wsl:` transport is tested with fakes only); a
+clean install past `stage`; the runbook "Moving the trading host"; simple mode against a real OpenAlgo; the exposure
+guard and the D-043 cancel retry against a real incident; the risk switches with a value bound; the 15:20 cutoff
+refusing a real entry (the 5-trade limit refuses first); live mode and production acceptance.
+
+**Next, in order:** (1) the release above, on the owner's word; (2) R-05 to its pass condition, then R-13; (3) R-09's
+real-OpenAlgo trial; (4) the ten "before real money" review rows; (5) the owner's decisions above. Live trading stays
+off until the owner says otherwise.
+
 ## Assessment storage correction — owner decision 2026-11-17 UTC
 
 The owner replaces the SLICE-11 separate-filesystem hard gate: assessments may share the main disk with the ledger. A second volume is optional, selected for a staged release when actually mounted; a directory alone is not a separate volume. No mid-session move or silent fallback from a selected unavailable mount. This is consistent with master A09-F3, which does not mandate separate physical storage.
@@ -25,6 +79,8 @@ Implemented, committed and pushed as source `b88014e` (`agentic-desk`), with thi
 <a id="current-delivery-status--2026-12-03-utc"></a>
 <a id="current-delivery-status--2026-12-07-utc"></a>
 ## Current delivery status — 2026-12-08 UTC
+
+*History. Each entry under this heading was current on its date; what runs now is [Current status (10 December 2026)](#current-status) at the top.*
 
 **9 December 2026, evening (released after the close, on the owner's words "Now release it on server").** Running now: release `20261209T132749Z-2709969f2346`, built from the source repository's `2f03cb87` (`deploy.sh after-close`, dry run first): CONVERGED, kernel `OPERATING`, flat, `at ok` OK, the mandate `mandate-binding-20261208-174049-buyer-edge` and buyer_edge `7a0df543…` unchanged. It carries everything listed below as "not released", and the weekly backup check skipping retired day files (R-08). Before it, during the day: release `20261208T173804Z-f3f6eba8e7e5` (the fresh install of 8 December, built from the source repository's `9c647e7`; it carries D-053 as of that commit). The session, the first on the fresh install: 5 trades, net 0.00 rupees before charges, flat. Built and pushed to `agentic-desk` (up to `c1fb855`), not released: D-053's follow-ups from the office PC (E-37: `at quickstart` builds and binds its release, `resources/simple.yaml` binds the measured operational values, `at run` starts every part from the bound release and keeps the real pid on Windows) and the 9 December review fixes (register R-06: MON-2, the simple-mode gate asks OpenAlgo afresh for every entry at dispatch; MON-3, the local lease deadline ends 1 s early; OPE-1 to OPE-4, `at ok` fails closed, the restore reads the install mode first and copies through `.partial` files, the exposure guard shares the supervisor's working statuses; INT-1 to INT-9, the platform seams, among them the owner API's signed token header). Still open: the owner's question E-38 (whether simple mode should also hold exits and stops once OpenAlgo is live). This package was checked against `c1fb855` the same day and amended where the code differs; SLICE-13 and SLICE-14 moved to history: [2026-12-09-reality-check](specs/implementation/consistency/2026-12-09-reality-check.md).
 
@@ -438,7 +494,7 @@ The supplied React/TypeScript and HTML files are a 24 October audit presentation
 | | |
 |---|---|
 | 🎯 **Target** | A boundary-first architecture with selective reuse around deterministic financial authority, one live execution owner, OpenAlgo as the current live boundary, isolated simulation/replay, bounded cognition, reproducible research, and explainable recovery. |
-| 🧭 **Roadmap and audit branches** | This roadmap lives in `OA_NEW/.workspace/specifications`, branch `claude/spec-implementation-package`. The implementation is `AutonomousTrading/agentic-desk`; the running release is in [Current delivery status](#current-delivery-status--2026-11-21-utc). The legacy audits at `445eb116` are history. |
+| 🧭 **Roadmap and audit branches** | This roadmap lives in `OA_NEW/.workspace/specifications`, branch `claude/spec-implementation-package`. The implementation is `AutonomousTrading/agentic-desk`; what runs now is in [Current status](#current-status). The legacy audits at `445eb116` are history. |
 | 🔎 **Current source audit** | Historical (legacy, 24–26 October): `AutonomousTrading` at `445eb116514d97c2574c44d4d5374f938dec57a3`, branch `claude/openalgo-trading-architecture-uu1bxn`; 24 October baseline, 25 October follow-up and scoped 26 October test/policy checks recorded below; no new runtime acceptance. Historical findings remain dated; accepted target changes are integrated in the master README. |
 | 📅 **Current evidence window** | Historical audit and design records run from 25 August–4 September, 10–11 October, 20 October, and 24–26 October 2026, including later target-only reviews. The dashboard files were downloaded on 24 October at 19:12–19:13 IST; that timestamp does not establish the audit's actual creation time; first deployed-host session evidence 18 November 2026 (analyze mode, no entries); first entries, protection and exits 19 November 2026 (analyze mode); second analyze day 20 November 2026; first off-box backup proved on the real bucket and running nightly 21 November 2026; the owner's drills 25 November 2026; the 15:13 square-off proven by simulation, the host update fix, the entry cutoff and the `at.slice` limits 26 November 2026 (Current delivery status). |
 | 🧱 **Delivery shape** | Define justified boundaries, select reusable code, prove isolated target slices, and consolidate authority only after parity, recovery and fencing proof. Canvas and research may progress in parallel against stable contracts. |
@@ -725,7 +781,7 @@ For each audit, report target gaps, recommended behavior, alternatives/trade-off
 
 *Owner note — 25 November 2026: every milestone below is built and running in analyze mode except scaling and
 providers (⚪); a "Still open, item N" in a milestone's text refers to the list as it stood then. The live state is
-Current delivery status above.*
+[Current status](#current-status) at the top.*
 
 *Owner note — 27 November 2026 (corrects the 25 November note): the Market Canvas (a library with no importer, not deployed, no `canvas.*` bound) and the AI twin (`ai_buyer_edge` disabled, not in the first release) are built but not running; the other milestones run in analyze mode as above.*
 
@@ -775,8 +831,8 @@ Start with the proposed single-host SQLite WAL design and OpenAlgo boundary; A09
 
 ## Open work and evidence
 
-*Dated 26 October 2026 (history): the legacy-defect priorities below. The live list is "Still open" under
-Current delivery status.*
+*Dated 26 October 2026 (history): the legacy-defect priorities below. The live list is [Current status](#current-status) and the
+source repository's register.*
 
 The order below reflects the current audit's risk and dependencies. It is not a serial release gate. Isolated implementation, debugging, architecture review, and synthetic testing can proceed while a separate production proof is pending.
 
@@ -901,6 +957,7 @@ Each audit update must make the time range and direction change legible:
 5. Update implementation milestone status from evidence at the named audited source branch and SHA, not from accepted design, a planned fix, a local-only change, or an older session. This documentation repository’s default branch does not identify the trading source revision. Runtime and broker claims name their exact release/session and environment.
 6. Keep dates directional. Assign a delivery window only when the user or measured dependency provides one. Do not make market-close, deployment, broker, or holdout evidence a prerequisite for independent isolated work.
 7. Keep the Paperclip roadmap's useful form—brief status preface, linked contents, at-a-glance table, concise status-marked milestones, open evidence, and dated history—without copying its project claims or treating its statuses as this project's evidence.
+8. Rewrite [Current status](#current-status) in place at each update, from the source repository's head, its `docs/decisions.md`, `HANDOFF.md` and register; what it replaces becomes a dated entry below it. Never add a second current-status section (added 10 December 2026).
 
 ### Audit date-window convention
 

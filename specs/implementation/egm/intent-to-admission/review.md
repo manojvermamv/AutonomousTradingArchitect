@@ -1,5 +1,7 @@
 # EGM review — intent-to-admission
 
+> **Status — 10 December 2026:** **Finished history.** The stage 5–8 review of October 2026; every finding was resolved then, and the spec it reviewed is built (its dated amendments carry what changed since). Record: [2026-12-10-plan-reality-check](../../consistency/2026-12-10-plan-reality-check.md).
+
 Process record (not normative). Target: [design/intent-to-admission.md](../../design/intent-to-admission.md). Resolution codes: **FIX**, **CONTEST**, **Q/X**.
 
 ## Stage 5 — initial zoom-out (1 Blocker, 4 Major, 2 Nit)

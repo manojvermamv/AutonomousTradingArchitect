@@ -1,6 +1,8 @@
 # EGM stage 9 — delivery plan and SLICE-01
 
-* **Targets:** [plan/delivery-plan.md](../../plan/delivery-plan.md) and [SLICE-01](../../plan/slices/SLICE-01-disarmed-financial-core.md) (DetailedRange: both whole files).
+> **Status — 10 December 2026:** **Finished history.** The stage 9 review (26 October 2026) and every per-step review after it ended with the build; the "not yet built" cells in the last tables are out of date (SLICE-11 step 3a is `3529f246`, SLICE-12 steps 4–5 are `ce5f08de`, `fa533d81`). Record: [2026-12-10-plan-reality-check](../../consistency/2026-12-10-plan-reality-check.md).
+
+* **Targets:** [plan/delivery-plan.md](../../plan/delivery-plan.md) and [SLICE-01](../../plan/history/SLICE-01-disarmed-financial-core.md) (DetailedRange: both whole files).
 * **Standard:** implementation-readiness (Zero-Decision Rule).
 * **Reviewers (direct dispatch, fresh, read-only):** `egm:egm-implementation-readiness`, `egm:egm-codebase-details`, `egm:egm-style`.
 * **Resolution codes:** FIX (applied), CONTEST (kept, with evidence), Q/X (raised for the owner).
@@ -87,7 +89,7 @@ Nits: all FIX (integer revision compare, whole-file migration execute, disarm be
 
 ## SLICE-02 review (2026-10-27)
 
-The new [SLICE-02 slice file](../../plan/slices/SLICE-02-ledger-integrity-evidence-reads.md) was reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (direct dispatch, read-only), against the ledger, sessions, dispatch and execution-domain specs and the built SLICE-01 code. Design: 2 Blocker, 5 Major, 4 Nit. Readiness: 3 Blocker, 8 Major, 7 Nit. All resolved by FIX; the slice was then built (78 tests, every break check failing as required).
+The new [SLICE-02 slice file](../../plan/history/SLICE-02-ledger-integrity-evidence-reads.md) was reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (direct dispatch, read-only), against the ledger, sessions, dispatch and execution-domain specs and the built SLICE-01 code. Design: 2 Blocker, 5 Major, 4 Nit. Readiness: 3 Blocker, 8 Major, 7 Nit. All resolved by FIX; the slice was then built (78 tests, every break check failing as required).
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -117,7 +119,7 @@ The new [SLICE-02 slice file](../../plan/slices/SLICE-02-ledger-integrity-eviden
 
 ## SLICE-03 review (2026-10-27)
 
-The new [SLICE-03 slice file](../../plan/slices/SLICE-03-sessions-authority-recovery.md) was reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (read-only) against the sessions, intent, dispatch and ledger specs, the owner answers and the built SLICE-02 code. Design: 4 Blocker, 11 Major, 6 Nit. Readiness: 5 Blocker, 12 Major, 3 Nit. Resolved by FIX except one CONTEST; the slice was then built (146 tests, every break check failing as required).
+The new [SLICE-03 slice file](../../plan/history/SLICE-03-sessions-authority-recovery.md) was reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (read-only) against the sessions, intent, dispatch and ledger specs, the owner answers and the built SLICE-02 code. Design: 4 Blocker, 11 Major, 6 Nit. Readiness: 5 Blocker, 12 Major, 3 Nit. Resolved by FIX except one CONTEST; the slice was then built (146 tests, every break check failing as required).
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -147,7 +149,7 @@ The new [SLICE-03 slice file](../../plan/slices/SLICE-03-sessions-authority-reco
 
 ## SLICE-04 review (2026-10-27)
 
-The new [SLICE-04 slice file](../../plan/slices/SLICE-04-intent-to-admission.md) was reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (read-only) against the intent spec, the legacy capacity rule and the built SLICE-03 code. Design: 3 Blocker, 10 Major, 2 Nit. Readiness: 5 Blocker, 10 Major, 5 Nit. Step 1 is resolved by FIX (decisions written into the slice file and partly built, checkpoint `bac5777`); step 2's findings are resolved by deferring step 2 to its own deepening, as step 3.
+The new [SLICE-04 slice file](../../plan/history/SLICE-04-intent-to-admission.md) was reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (read-only) against the intent spec, the legacy capacity rule and the built SLICE-03 code. Design: 3 Blocker, 10 Major, 2 Nit. Readiness: 5 Blocker, 10 Major, 5 Nit. Step 1 is resolved by FIX (decisions written into the slice file and partly built, checkpoint `bac5777`); step 2's findings are resolved by deferring step 2 to its own deepening, as step 3.
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -173,7 +175,7 @@ The new [SLICE-04 slice file](../../plan/slices/SLICE-04-intent-to-admission.md)
 
 ## SLICE-04 step 2 review (2026-10-27)
 
-After step 1 was built (OA_NEW `2ed1c39`), [step 2](../../plan/slices/SLICE-04-intent-to-admission.md#step-2--cancel-modify-and-close-admission) was deepened and reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (read-only) against the intent, ledger, protection, dispatch and execution-domain specs and the built code. Design: 2 Blocker, 6 Major, 5 Nit. Readiness: 0 Blocker, 7 Major, 6 Nit. The design reviewer could not run `git show`, so its note that the legacy citations were unverified was checked by hand: `execution_gateway/__init__.py:1292-1300` (modify moves resting protective legs only) and `:1356-1360` (a target cannot be moved as a stop) at `445eb116` say what the slice cites. All findings are resolved by FIX in the slice file; Q-018 stays the owner's.
+After step 1 was built (OA_NEW `2ed1c39`), [step 2](../../plan/history/SLICE-04-intent-to-admission.md#step-2--cancel-modify-and-close-admission) was deepened and reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (read-only) against the intent, ledger, protection, dispatch and execution-domain specs and the built code. Design: 2 Blocker, 6 Major, 5 Nit. Readiness: 0 Blocker, 7 Major, 6 Nit. The design reviewer could not run `git show`, so its note that the legacy citations were unverified was checked by hand: `execution_gateway/__init__.py:1292-1300` (modify moves resting protective legs only) and `:1356-1360` (a target cannot be moved as a stop) at `445eb116` say what the slice cites. All findings are resolved by FIX in the slice file; Q-018 stays the owner's.
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -197,7 +199,7 @@ After step 1 was built (OA_NEW `2ed1c39`), [step 2](../../plan/slices/SLICE-04-i
 
 ## SLICE-04 step 3 review (2026-10-27)
 
-[Step 3](../../plan/slices/SLICE-04-intent-to-admission.md#step-3--the-planning-port-one_leg_v1) was deepened from two line-by-line reads of the legacy planners at `OA@445eb116` (the reads' citations were spot-checked by hand at that commit, and four line numbers corrected), then reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (read-only). Design: 1 Blocker, 10 Major, 4 Nit. Readiness: 2 Blocker, 8 Major, 6 Nit. Both reviewers read the legacy working tree, whose head only adds an empty test file on top of `445eb116`; the five design claims that decide the resolution were re-checked at the commit and hold. The owner answered Q-019 (option B, with A and C kept selectable) during the deepening. All findings are resolved by FIX; the structure-planner findings are resolved by moving `structure_v1` to its own step 4, with each finding listed there as a decision that step must make.
+[Step 3](../../plan/history/SLICE-04-intent-to-admission.md#step-3--the-planning-port-one_leg_v1) was deepened from two line-by-line reads of the legacy planners at `OA@445eb116` (the reads' citations were spot-checked by hand at that commit, and four line numbers corrected), then reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (read-only). Design: 1 Blocker, 10 Major, 4 Nit. Readiness: 2 Blocker, 8 Major, 6 Nit. Both reviewers read the legacy working tree, whose head only adds an empty test file on top of `445eb116`; the five design claims that decide the resolution were re-checked at the commit and hold. The owner answered Q-019 (option B, with A and C kept selectable) during the deepening. All findings are resolved by FIX; the structure-planner findings are resolved by moving `structure_v1` to its own step 4, with each finding listed there as a decision that step must make.
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -224,7 +226,7 @@ After step 1 was built (OA_NEW `2ed1c39`), [step 2](../../plan/slices/SLICE-04-i
 
 ## SLICE-04 step 4 review (2026-10-27)
 
-[Step 4](../../plan/slices/SLICE-04-intent-to-admission.md#step-4--structure_v1) was deepened from the legacy structure path at `OA@445eb116` (an isolated export), after the owner answered Q-020 (option C, with A and B recorded), then reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (read-only). Both read the export and confirmed the citations, apart from the anchor attribution fixed below. Design: 1 Blocker, 7 Major, 7 Nit. Readiness: 1 Blocker, 10 Major, 4 Nit. Neither found a way for a structure to be admitted. All findings are resolved by FIX.
+[Step 4](../../plan/history/SLICE-04-intent-to-admission.md#step-4--structure_v1) was deepened from the legacy structure path at `OA@445eb116` (an isolated export), after the owner answered Q-020 (option C, with A and B recorded), then reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (read-only). Both read the export and confirmed the citations, apart from the anchor attribution fixed below. Design: 1 Blocker, 7 Major, 7 Nit. Readiness: 1 Blocker, 10 Major, 4 Nit. Neither found a way for a structure to be admitted. All findings are resolved by FIX.
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -249,7 +251,7 @@ After step 1 was built (OA_NEW `2ed1c39`), [step 2](../../plan/slices/SLICE-04-i
 
 ## SLICE-05 review (2026-10-27)
 
-The new [SLICE-05 slice file](../../plan/slices/SLICE-05-dispatch-conflicts-scheduling.md) (step 1 at decision depth; steps 2–3 scoped) was reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (read-only) against the protection, dispatch, ledger and sessions specs, the built SLICE-04 code and the legacy export at `OA@445eb116`. Design: 1 Blocker, 8 Major, 5 Nit. Readiness: 0 Blocker, 6 Major, 8 Nit. The design reviewer corrected the TASK-S05-07 characterization; the correction was checked by hand at `src/runtime/execution_gateway/__init__.py:1180-1182` and `:1702-1730`. All findings are resolved by FIX.
+The new [SLICE-05 slice file](../../plan/history/SLICE-05-dispatch-conflicts-scheduling.md) (step 1 at decision depth; steps 2–3 scoped) was reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (read-only) against the protection, dispatch, ledger and sessions specs, the built SLICE-04 code and the legacy export at `OA@445eb116`. Design: 1 Blocker, 8 Major, 5 Nit. Readiness: 0 Blocker, 6 Major, 8 Nit. The design reviewer corrected the TASK-S05-07 characterization; the correction was checked by hand at `src/runtime/execution_gateway/__init__.py:1180-1182` and `:1702-1730`. All findings are resolved by FIX.
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -272,7 +274,7 @@ The new [SLICE-05 slice file](../../plan/slices/SLICE-05-dispatch-conflicts-sche
 
 ## SLICE-05 step 2 review (2026-10-28)
 
-[SLICE-05 step 2](../../plan/slices/SLICE-05-dispatch-conflicts-scheduling.md#step-2--the-coordinator-loop) (the coordinator loop) was reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (read-only) against the dispatch, ledger, protection, sessions and execution-domain specs, the code built through step 1 and the legacy export at `OA@445eb116`. Design: 0 Critical, 5 Major, 6 Minor. Readiness: 2 Critical, 10 Major, 4 Minor. The release deviation rested on a false reading of `kernel/recovery.py:169-175` (a same-bundle restart records no new binding) and was withdrawn. Every finding is resolved by FIX; the claims that changed the design were checked by hand in the code first.
+[SLICE-05 step 2](../../plan/history/SLICE-05-dispatch-conflicts-scheduling.md#step-2--the-coordinator-loop) (the coordinator loop) was reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (read-only) against the dispatch, ledger, protection, sessions and execution-domain specs, the code built through step 1 and the legacy export at `OA@445eb116`. Design: 0 Critical, 5 Major, 6 Minor. Readiness: 2 Critical, 10 Major, 4 Minor. The release deviation rested on a false reading of `kernel/recovery.py:169-175` (a same-bundle restart records no new binding) and was withdrawn. Every finding is resolved by FIX; the claims that changed the design were checked by hand in the code first.
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -295,7 +297,7 @@ The new [SLICE-05 slice file](../../plan/slices/SLICE-05-dispatch-conflicts-sche
 
 ## SLICE-05 step 3 review (2026-10-28)
 
-[SLICE-05 step 3](../../plan/slices/SLICE-05-dispatch-conflicts-scheduling.md#step-3--cancel-modify-and-close-dispatch-ownership-and-completion) (cancel, modify and close dispatch, ownership and completion) was reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (read-only) against the ledger, dispatch, protection and execution-domain specs, SLICE-04's ownership rules, the code built through step 2 and the legacy export at `OA@445eb116`. Design: 1 Critical, 5 Major, 6 Minor. Readiness: 0 Critical, 5 Major, 6 Minor. The Critical was checked by hand: the ledger's `broker_identity` row and the execution-domain finding table both give a replacement the replaced order's command key and role, which the draft contradicted. Every finding is resolved by FIX except D-12 (CONTEST).
+[SLICE-05 step 3](../../plan/history/SLICE-05-dispatch-conflicts-scheduling.md#step-3--cancel-modify-and-close-dispatch-ownership-and-completion) (cancel, modify and close dispatch, ownership and completion) was reviewed by fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviewers (read-only) against the ledger, dispatch, protection and execution-domain specs, SLICE-04's ownership rules, the code built through step 2 and the legacy export at `OA@445eb116`. Design: 1 Critical, 5 Major, 6 Minor. Readiness: 0 Critical, 5 Major, 6 Minor. The Critical was checked by hand: the ledger's `broker_identity` row and the execution-domain finding table both give a replacement the replaced order's command key and role, which the draft contradicted. Every finding is resolved by FIX except D-12 (CONTEST).
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -423,7 +425,7 @@ Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of [SLICE-
 
 ## SLICE-06 review (2026-10-28)
 
-Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of the new [SLICE-06 slice file](../../plan/slices/SLICE-06-protection-and-safety.md): the step split, and step 1 in depth. Design: 1 Critical, 13 Major, 9 Minor (F-1…F-23). Readiness: 1 Critical, 13 Major, 7 Minor (R-1…R-20). Both confirmed three points: legacy `PremiumTrail`'s only state outside `TrailPosition` is for logging; `to_tick` matches legacy; and the 60 s boundary matches POL-021. Every finding is resolved by FIX in the rewritten step 1 and the step scopes, except the opposing-signal input. That became [Q-024](../../decisions/owner-questions.md#q-024), which is open and must be answered before step 2 is deepened.
+Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of the new [SLICE-06 slice file](../../plan/history/SLICE-06-protection-and-safety.md): the step split, and step 1 in depth. Design: 1 Critical, 13 Major, 9 Minor (F-1…F-23). Readiness: 1 Critical, 13 Major, 7 Minor (R-1…R-20). Both confirmed three points: legacy `PremiumTrail`'s only state outside `TrailPosition` is for logging; `to_tick` matches legacy; and the 60 s boundary matches POL-021. Every finding is resolved by FIX in the rewritten step 1 and the step scopes, except the opposing-signal input. That became [Q-024](../../decisions/owner-questions.md#q-024), which is open and must be answered before step 2 is deepened.
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -444,7 +446,7 @@ Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of the new
 
 ## SLICE-06 step 2 review (2026-10-28)
 
-Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of [SLICE-06 step 2](../../plan/slices/SLICE-06-protection-and-safety.md#step-2--the-protection-loop), the protection loop, after the owner's answers to Q-024 and Q-025 (option B, live-host parity). Design: 2 Critical, 10 Major, 1 Minor (F-1…F-13). Readiness: 2 Critical, 11 Major, 4 Minor (R-1…R-17). The design reviewer checked every cited line of legacy's live host (`scripts/run_framework_live.py` @445eb116). Every finding is resolved by FIX in the rewritten step. Where the live host and the spec differ, the step follows the host as the owner's answers did, and marks what it does not take as a Deviation. The deep-OTM delta exit, which the live host never ran, is [Q-026](../../decisions/owner-questions.md#q-026) (open).
+Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of [SLICE-06 step 2](../../plan/history/SLICE-06-protection-and-safety.md#step-2--the-protection-loop), the protection loop, after the owner's answers to Q-024 and Q-025 (option B, live-host parity). Design: 2 Critical, 10 Major, 1 Minor (F-1…F-13). Readiness: 2 Critical, 11 Major, 4 Minor (R-1…R-17). The design reviewer checked every cited line of legacy's live host (`scripts/run_framework_live.py` @445eb116). Every finding is resolved by FIX in the rewritten step. Where the live host and the spec differ, the step follows the host as the owner's answers did, and marks what it does not take as a Deviation. The deep-OTM delta exit, which the live host never ran, is [Q-026](../../decisions/owner-questions.md#q-026) (open).
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -474,7 +476,7 @@ Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of [SLICE-
 
 ## SLICE-06 step 3 review (2026-10-28)
 
-Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of [SLICE-06 step 3](../../plan/slices/SLICE-06-protection-and-safety.md#step-3--basket-placement), basket placement. Design: 2 Critical, 9 Major, 1 Minor (F-1…F-12). Readiness: 3 Critical, 13 Major, 5 Minor (R-1…R-21). Every finding is resolved by FIX in the rewritten step. The design reviewer found one more place legacy differs from the spec: legacy holds the strategy when a basket's roles cannot be proven. That became item 5 of [Q-027](../../decisions/owner-questions.md#q-027) (open), with the other four rules the spec adds beyond legacy's live host.
+Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of [SLICE-06 step 3](../../plan/history/SLICE-06-protection-and-safety.md#step-3--basket-placement), basket placement. Design: 2 Critical, 9 Major, 1 Minor (F-1…F-12). Readiness: 3 Critical, 13 Major, 5 Minor (R-1…R-21). Every finding is resolved by FIX in the rewritten step. The design reviewer found one more place legacy differs from the spec: legacy holds the strategy when a basket's roles cannot be proven. That became item 5 of [Q-027](../../decisions/owner-questions.md#q-027) (open), with the other four rules the spec adds beyond legacy's live host.
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -500,7 +502,7 @@ Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of [SLICE-
 
 ## SLICE-06 step 4 review (2026-10-29)
 
-Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of [SLICE-06 step 4](../../plan/slices/SLICE-06-protection-and-safety.md#step-4--the-latch-safety-visibility-and-the-recovery-hold): the daily-loss latch, safety visibility and the recovery hold. Design: 1 Blocker, 11 Major, 6 Minor (F-1…F-18). Readiness: 2 Blockers, 5 Major, 7 Minor (R-1…R-14). Every finding was checked against the code or the legacy export before it was taken, and each is resolved by FIX in the rewritten step. The design reviewer found that legacy keeps one latch per strategy fed with the whole account's P&L. The step now keys the latch by session, marked Deviation (the kernel binds one budget per session), and [Q-028](../../decisions/owner-questions.md#q-028) asks only what is summed. F-12's corrections changed [Q-029](../../decisions/owner-questions.md#q-029)'s recommendation from B to A: the kernel does not compare positions yet. Both questions are open.
+Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of [SLICE-06 step 4](../../plan/history/SLICE-06-protection-and-safety.md#step-4--the-latch-safety-visibility-and-the-recovery-hold): the daily-loss latch, safety visibility and the recovery hold. Design: 1 Blocker, 11 Major, 6 Minor (F-1…F-18). Readiness: 2 Blockers, 5 Major, 7 Minor (R-1…R-14). Every finding was checked against the code or the legacy export before it was taken, and each is resolved by FIX in the rewritten step. The design reviewer found that legacy keeps one latch per strategy fed with the whole account's P&L. The step now keys the latch by session, marked Deviation (the kernel binds one budget per session), and [Q-028](../../decisions/owner-questions.md#q-028) asks only what is summed. F-12's corrections changed [Q-029](../../decisions/owner-questions.md#q-029)'s recommendation from B to A: the kernel does not compare positions yet. Both questions are open.
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -536,7 +538,7 @@ Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of [SLICE-
 
 ## SLICE-06 step 5 review (2026-10-29)
 
-Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of [SLICE-06 step 5](../../plan/slices/SLICE-06-protection-and-safety.md#step-5--gaps-continuity-cost-and-the-recovery-checks): the gap peak, continuity, the position check, the reconciliation-failure hold and the cost baseline. Design: 1 Blocker, 8 Major, 4 Minor (F-1…F-13). Readiness: 1 Blocker, 8 Major, 3 Minor (R-1…R-13; R-13 a values check, no finding). Every finding was checked against the code or the legacy export, and each is resolved by FIX in the rewritten step. No owner question was raised. The largest change: the first text refused the advance when a leg could not run, which would have stopped protection of every position; the leg is now isolated instead, a marked Deviation from PRF-PRT-12's wording.
+Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of [SLICE-06 step 5](../../plan/history/SLICE-06-protection-and-safety.md#step-5--gaps-continuity-cost-and-the-recovery-checks): the gap peak, continuity, the position check, the reconciliation-failure hold and the cost baseline. Design: 1 Blocker, 8 Major, 4 Minor (F-1…F-13). Readiness: 1 Blocker, 8 Major, 3 Minor (R-1…R-13; R-13 a values check, no finding). Every finding was checked against the code or the legacy export, and each is resolved by FIX in the rewritten step. No owner question was raised. The largest change: the first text refused the advance when a leg could not run, which would have stopped protection of every position; the leg is now isolated instead, a marked Deviation from PRF-PRT-12's wording.
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -562,7 +564,7 @@ Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of [SLICE-
 
 ## SLICE-08 review (2026-10-29)
 
-Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of the deepened [market-data spec](../../design/market-data-and-canvas.md) and the new [SLICE-08 slice file](../../plan/slices/SLICE-08-market-data-and-views.md): the step split, and step 1 in depth. Design: 13 Major, 1 Minor (F-1…F-14). Readiness: 9 Major, 7 Minor (R-1…R-16). Both confirmed every "as legacy" citation, the strict late comparison, epoch-floored windows (a one-hour window at :30 IST), the fold, the session hours and Q-030's revision rule. Every finding was checked against the code and is resolved by FIX in the rewritten texts. The tick source for a held option (F-5) is an owner question, to be asked when step 5 is deepened.
+Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of the deepened [market-data spec](../../design/market-data-and-canvas.md) and the new [SLICE-08 slice file](../../plan/history/SLICE-08-market-data-and-views.md): the step split, and step 1 in depth. Design: 13 Major, 1 Minor (F-1…F-14). Readiness: 9 Major, 7 Minor (R-1…R-16). Both confirmed every "as legacy" citation, the strict late comparison, epoch-floored windows (a one-hour window at :30 IST), the fold, the session hours and Q-030's revision rule. Every finding was checked against the code and is resolved by FIX in the rewritten texts. The tick source for a held option (F-5) is an owner question, to be asked when step 5 is deepened.
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -590,7 +592,7 @@ Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of the dee
 
 ## SLICE-08 step 2 review (2026-10-30)
 
-Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of [SLICE-08 step 2](../../plan/slices/SLICE-08-market-data-and-views.md#step-2--store-ingestion-and-publication), the store, ingestion and publication. Design: 1 Critical, 10 Major, 5 Minor (F-1…F-16). Readiness: 3 Blocker, 8 Major, 1 Nit (R-1…R-12). Both confirmed the head design (one sequence, one transaction) meets Combined-F2. Every finding was checked against the code and resolved by FIX in the rewritten step; two are fork calls that keep legacy's timing.
+Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of [SLICE-08 step 2](../../plan/history/SLICE-08-market-data-and-views.md#step-2--store-ingestion-and-publication), the store, ingestion and publication. Design: 1 Critical, 10 Major, 5 Minor (F-1…F-16). Readiness: 3 Blocker, 8 Major, 1 Nit (R-1…R-12). Both confirmed the head design (one sequence, one transaction) meets Combined-F2. Every finding was checked against the code and resolved by FIX in the rewritten step; two are fork calls that keep legacy's timing.
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -612,7 +614,7 @@ Fresh `egm:egm-design` and `egm:egm-implementation-readiness` reviews of [SLICE-
 
 ## SLICE-09 design review (2026-10-30)
 
-A fresh `egm:egm-design` review of the deepened [strategies spec](../../design/strategies-and-cognition.md) and the new [SLICE-09 slice file](../../plan/slices/SLICE-09-strategies-and-cognition.md), written by a helper under the owner's [standing rules](../../decisions/owner-answers-2026-10-27.md#standing-rules-2026-10-30); steps are outlines, each deepened just before it is built (its readiness review then). 2 Critical, 4 Major, 7 Minor (F-1…F-12, one merged). The reviewer confirmed Fork calls 1, 3, 4, 7, 9, 10, 12–15 in legacy code. Every finding was checked against the code by the helper and resolved in the texts.
+A fresh `egm:egm-design` review of the deepened [strategies spec](../../design/strategies-and-cognition.md) and the new [SLICE-09 slice file](../../plan/history/SLICE-09-strategies-and-cognition.md), written by a helper under the owner's [standing rules](../../decisions/owner-answers-2026-10-27.md#standing-rules-2026-10-30); steps are outlines, each deepened just before it is built (its readiness review then). 2 Critical, 4 Major, 7 Minor (F-1…F-12, one merged). The reviewer confirmed Fork calls 1, 3, 4, 7, 9, 10, 12–15 in legacy code. Every finding was checked against the code by the helper and resolved in the texts.
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -630,7 +632,7 @@ A fresh `egm:egm-design` review of the deepened [strategies spec](../../design/s
 
 ## SLICE-10 design review (2026-10-30)
 
-A fresh `egm:egm-design` review of the deepened [security spec](../../design/security-and-operator.md) and the [SLICE-10 slice file](../../plan/slices/SLICE-10-security-and-operator.md), written by a helper under the owner's [standing rules](../../decisions/owner-answers-2026-10-27.md#standing-rules-2026-10-30). 3 Blocker, 7 Major, 3 Minor (F-1…F-13). The reviewer confirmed MCP stays read-only for orders, the console cannot lift kill or a hold, the typed confirmations and the owner API's reachability and CSRF rules. Every finding was checked and resolved by the helper.
+A fresh `egm:egm-design` review of the deepened [security spec](../../design/security-and-operator.md) and the [SLICE-10 slice file](../../plan/history/SLICE-10-security-and-operator.md), written by a helper under the owner's [standing rules](../../decisions/owner-answers-2026-10-27.md#standing-rules-2026-10-30). 3 Blocker, 7 Major, 3 Minor (F-1…F-13). The reviewer confirmed MCP stays read-only for orders, the console cannot lift kill or a hold, the typed confirmations and the owner API's reachability and CSRF rules. Every finding was checked and resolved by the helper.
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -667,7 +669,7 @@ A fresh `egm:egm-design` review of the deepened [configuration spec](../../desig
 
 ## SLICE-12 design review (2026-10-30)
 
-A fresh `egm:egm-design` review of the deepened [research spec](../../design/research-rl-custody-promotion.md) and the [SLICE-12 slice file](../../plan/slices/SLICE-12-research-rl-custody-promotion.md). 3 Blocker, 9 Major, 1 Minor, 1 Nit (F-1…F-14). The reviewer confirmed the custody state machine, claim-burns-partition, the bar's `>=` comparisons, the approval-mode defaults and the enforce default. Every finding was checked and resolved by the helper.
+A fresh `egm:egm-design` review of the deepened [research spec](../../design/research-rl-custody-promotion.md) and the [SLICE-12 slice file](../../plan/history/SLICE-12-research-rl-custody-promotion.md). 3 Blocker, 9 Major, 1 Minor, 1 Nit (F-1…F-14). The reviewer confirmed the custody state machine, claim-burns-partition, the bar's `>=` comparisons, the approval-mode defaults and the enforce default. Every finding was checked and resolved by the helper.
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -686,7 +688,7 @@ A fresh `egm:egm-design` review of the deepened [research spec](../../design/res
 
 ## SLICE-08 step 3 review (2026-10-30)
 
-A fresh `egm:egm-design` review of [SLICE-08 step 3](../../plan/slices/SLICE-08-market-data-and-views.md#step-3--views-and-quality), text **and code**: the code had been written before this review, against the package's usual order, and the review found what that order exists to catch. 3 Blocker, 12 Major, 2 Nit (F-1…F-17). An implementer reworked text and code; 1,020 tests passed twice and 31 break mutations each failed a test.
+A fresh `egm:egm-design` review of [SLICE-08 step 3](../../plan/history/SLICE-08-market-data-and-views.md#step-3--views-and-quality), text **and code**: the code had been written before this review, against the package's usual order, and the review found what that order exists to catch. 3 Blocker, 12 Major, 2 Nit (F-1…F-17). An implementer reworked text and code; 1,020 tests passed twice and 31 break mutations each failed a test.
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -721,7 +723,7 @@ A fresh `egm:egm-design` review of the deepened [migration spec](../../design/mi
 
 ## SLICE-10 step 1 reviews (2026-10-30)
 
-Fresh `egm:egm-design` (F-1…F-11) and `egm:egm-implementation-readiness` (R-1…R-12) reviews of [SLICE-10 step 1](../../plan/slices/SLICE-10-security-and-operator.md#step-1--requests-confirmations-and-principals), before any code. Each finding was checked against the cited code first; all were resolved in the text, then built (`726ff6e` on `slice-10`; 1,134 tests twice; 33 of 33 break checks).
+Fresh `egm:egm-design` (F-1…F-11) and `egm:egm-implementation-readiness` (R-1…R-12) reviews of [SLICE-10 step 1](../../plan/history/SLICE-10-security-and-operator.md#step-1--requests-confirmations-and-principals), before any code. Each finding was checked against the cited code first; all were resolved in the text, then built (`726ff6e` on `slice-10`; 1,134 tests twice; 33 of 33 break checks).
 
 | # | Finding (short) | Resolution |
 |---|---|---|
@@ -740,7 +742,7 @@ Fresh `egm:egm-design` (F-1…F-11) and `egm:egm-implementation-readiness` (R-1�
 
 ## SLICE-08 step 4 reviews (2026-10-30)
 
-Fresh `egm:egm-design` (F-1…F-13) and `egm:egm-implementation-readiness` (R-1…R-17) reviews of [SLICE-08 step 4](../../plan/slices/SLICE-08-market-data-and-views.md#step-4--the-openalgo-market-source), before any code. Each finding was checked against the cited code first; all were resolved in the text, then built (`e070d01` on `slice-08`; 1,063 passed and 1 skipped, twice; 28 of 28 break checks).
+Fresh `egm:egm-design` (F-1…F-13) and `egm:egm-implementation-readiness` (R-1…R-17) reviews of [SLICE-08 step 4](../../plan/history/SLICE-08-market-data-and-views.md#step-4--the-openalgo-market-source), before any code. Each finding was checked against the cited code first; all were resolved in the text, then built (`e070d01` on `slice-08`; 1,063 passed and 1 skipped, twice; 28 of 28 break checks).
 
 | # | Sev (as marked) | Finding (short) | Resolution |
 |---|---|---|---|
@@ -759,7 +761,7 @@ Fresh `egm:egm-design` (F-1…F-13) and `egm:egm-implementation-readiness` (R-1�
 
 ## SLICE-08 step 5 reviews (2026-10-31)
 
-Fresh `egm:egm-design` (F-1…F-12) and `egm:egm-implementation-readiness` (R-1…R-14) reviews of [SLICE-08 step 5](../../plan/slices/SLICE-08-market-data-and-views.md#step-5--the-kernels-port), before any code. All resolved in the text, then built (`7ebee6c`, `4ecc799`; 1,245 passed, 1 skipped; 35 of 35 break checks).
+Fresh `egm:egm-design` (F-1…F-12) and `egm:egm-implementation-readiness` (R-1…R-14) reviews of [SLICE-08 step 5](../../plan/history/SLICE-08-market-data-and-views.md#step-5--the-kernels-port), before any code. All resolved in the text, then built (`7ebee6c`, `4ecc799`; 1,245 passed, 1 skipped; 35 of 35 break checks).
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -773,7 +775,7 @@ Fresh `egm:egm-design` (F-1…F-12) and `egm:egm-implementation-readiness` (R-1�
 
 ## SLICE-10 step 2 reviews (2026-10-31)
 
-Fresh `egm:egm-design` (F-1…F-9) and `egm:egm-implementation-readiness` (R-1…R-11) reviews of [SLICE-10 step 2](../../plan/slices/SLICE-10-security-and-operator.md#step-2--the-kernels-binding-check), before any code. All resolved in the text, then built (`aaa7bf9`, `cb439ce`; 1,288 passed, 1 skipped; 37 of 37 break checks).
+Fresh `egm:egm-design` (F-1…F-9) and `egm:egm-implementation-readiness` (R-1…R-11) reviews of [SLICE-10 step 2](../../plan/history/SLICE-10-security-and-operator.md#step-2--the-kernels-binding-check), before any code. All resolved in the text, then built (`aaa7bf9`, `cb439ce`; 1,288 passed, 1 skipped; 37 of 37 break checks).
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -786,7 +788,7 @@ Fresh `egm:egm-design` (F-1…F-9) and `egm:egm-implementation-readiness` (R-1�
 
 ## SLICE-08 step 6 review (2026-10-31)
 
-One fresh combined design and readiness review (the owner's leaner routine, 2026-10-31) of [SLICE-08 step 6](../../plan/slices/SLICE-08-market-data-and-views.md#step-6--canvas), before any code. 6 Major, 3 Minor (R-1…R-9); the swing arithmetic was re-checked by hand and held. All resolved in the text, then built (`53b7d97`; 1,306 passed, 1 skipped; 23 of 23 break checks).
+One fresh combined design and readiness review (the owner's leaner routine, 2026-10-31) of [SLICE-08 step 6](../../plan/history/SLICE-08-market-data-and-views.md#step-6--canvas), before any code. 6 Major, 3 Minor (R-1…R-9); the swing arithmetic was re-checked by hand and held. All resolved in the text, then built (`53b7d97`; 1,306 passed, 1 skipped; 23 of 23 break checks).
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -798,7 +800,7 @@ One fresh combined design and readiness review (the owner's leaner routine, 2026
 
 ## SLICE-10 step 3 review (2026-10-31)
 
-One fresh combined design and readiness review of [SLICE-10 step 3](../../plan/slices/SLICE-10-security-and-operator.md#step-3--secrets), before any code. 2 Blocker, 5 Major, 3 Minor (R-1…R-10). All resolved in the text, then built (`ba2face`; 1,321 passed, 2 skipped; 28 of 28 break checks, and the two POSIX checks on Linux).
+One fresh combined design and readiness review of [SLICE-10 step 3](../../plan/history/SLICE-10-security-and-operator.md#step-3--secrets), before any code. 2 Blocker, 5 Major, 3 Minor (R-1…R-10). All resolved in the text, then built (`ba2face`; 1,321 passed, 2 skipped; 28 of 28 break checks, and the two POSIX checks on Linux).
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -809,7 +811,7 @@ One fresh combined design and readiness review of [SLICE-10 step 3](../../plan/s
 
 ## SLICE-09 step 1 review (2026-11-02)
 
-One fresh combined design and readiness review of [SLICE-09 step 1](../../plan/slices/SLICE-09-strategies-and-cognition.md#step-1--the-registry), before any code. 1 Blocker, 1 Major, 5 Minor (R-1…R-7). All resolved in the text, then built (`8eb3a12`; 1,389 passed, 2 skipped; 23 of 23 break checks).
+One fresh combined design and readiness review of [SLICE-09 step 1](../../plan/history/SLICE-09-strategies-and-cognition.md#step-1--the-registry), before any code. 1 Blocker, 1 Major, 5 Minor (R-1…R-7). All resolved in the text, then built (`8eb3a12`; 1,389 passed, 2 skipped; 23 of 23 break checks).
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -819,7 +821,7 @@ One fresh combined design and readiness review of [SLICE-09 step 1](../../plan/s
 
 ## SLICE-10 step 4 review (2026-11-02)
 
-One fresh combined design and readiness review of [SLICE-10 step 4](../../plan/slices/SLICE-10-security-and-operator.md), before any code. 4 Major, 7 Minor (R-1…R-11). All resolved in the text, then built (`ee6aec9`; 1,508 passed, 2 skipped; 36 of 36 break checks).
+One fresh combined design and readiness review of [SLICE-10 step 4](../../plan/history/SLICE-10-security-and-operator.md), before any code. 4 Major, 7 Minor (R-1…R-11). All resolved in the text, then built (`ee6aec9`; 1,508 passed, 2 skipped; 36 of 36 break checks).
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|
@@ -831,7 +833,7 @@ One fresh combined design and readiness review of [SLICE-10 step 4](../../plan/s
 
 ## SLICE-09 step 2 review (2026-11-02)
 
-One fresh combined review of [SLICE-09 step 2](../../plan/slices/SLICE-09-strategies-and-cognition.md), before any code. 2 Blocker, 3 Major, 1 Minor (R-1…R-6). All resolved in the text, then built (`e4948d0`; the full suite 1,557 passed, 2 skipped; 28 of 28 break checks).
+One fresh combined review of [SLICE-09 step 2](../../plan/history/SLICE-09-strategies-and-cognition.md), before any code. 2 Blocker, 3 Major, 1 Minor (R-1…R-6). All resolved in the text, then built (`e4948d0`; the full suite 1,557 passed, 2 skipped; 28 of 28 break checks).
 
 | # | Sev | Finding (short) | Resolution |
 |---|---|---|---|

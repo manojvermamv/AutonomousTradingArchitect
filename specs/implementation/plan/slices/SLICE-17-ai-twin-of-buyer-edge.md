@@ -1,5 +1,7 @@
 # SLICE-17 — The AI twin of BuyerEdge (`ai_buyer_edge`)
 
+> **Status — 10 December 2026 (plan against reality: the code at `agentic-desk` `eaae6632` and its git log, the register and `docs/decisions.md`; record: [2026-12-10-plan-reality-check](../../consistency/2026-12-10-plan-reality-check.md)):** **Mostly built.** Step 1 is the audit; steps 2–6: `627965db`, `4b9bf64f`, `1e46ebec`, `dd13798b`, `c1823cdc` (14 November 2026), merged `b5085dfe` (16 November). Not built: step 6's live half (the propose route over the real Unix socket, the twin's own unit, one analyze session with the twin at `none`): cognition is not installed (F-2 A); register W-47 and W-22. **History:** keep in `plan/slices/` until the open part above is built or dropped.
+
 > **Owner note — 25 November 2026 (status, checked against the source repository and the server):** Merged into `agentic-desk` (16 November 2026). `ai_buyer_edge` is in the profile with `enabled: false` and `authority: none`; `at-cognition.service` is a template not in the first release (F-2 A). It has never run live.
 
 > **Status — 4 December 2026:** Built; the code and `docs/decisions.md` (source repository) are the current truth; kept as the record of the plan. Since the plan: the replay composition moved to `src/autonomous_trading/replay_composition.py`. Record: [2026-12-04-reality-check](../../consistency/2026-12-04-reality-check.md).

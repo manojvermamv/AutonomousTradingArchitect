@@ -71,5 +71,5 @@ contradictions are still cited.
    `01-ambition.md` name a commit id that neither repository has; `egm/package/concepts_brief.md` has dead
    citations; `SLICE-16`'s fixed weekday market hours against D-005. Each is a warning in the document audit, not a
    behaviour claim.
-4. The document audit's other ERROR is outside this repository: `.claude/worktrees/cool-goldwasser-241201/native/taflow/README.md`
+4. The document audit's other ERROR is outside this repository: .claude/worktrees/cool-goldwasser-241201/native/taflow/README.md (a worktree copy, removed since 10 Dec 2026; never a path of this repository)
    in the source repository (a leftover worktree's taflow README names a Rust test file that is not there).

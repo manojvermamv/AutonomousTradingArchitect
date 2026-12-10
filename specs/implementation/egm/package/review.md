@@ -1,5 +1,7 @@
 # Final package zoom-out
 
+> **Status — 10 December 2026:** **Finished history.** The final package zoom-out of 26 October 2026; its findings were resolved then. Record: [2026-12-10-plan-reality-check](../../consistency/2026-12-10-plan-reality-check.md).
+
 * **Target:** the whole package, excluding `process/` and SLICE-01 (reviewed at stage 9).
 * **Reviewer (direct dispatch, fresh, read-only):** `egm:egm-zoom-out` with the zoom-out standard.
 * **Date:** 2026-10-26.

@@ -1,5 +1,7 @@
 # EGM review — protection-and-safety
 
+> **Status — 10 December 2026:** **Finished history.** The stage 5–8 review of October 2026; every finding was resolved then, and the spec it reviewed is built (its dated amendments carry what changed since). Record: [2026-12-10-plan-reality-check](../../consistency/2026-12-10-plan-reality-check.md).
+
 Process record (not normative). Target: [design/protection-and-safety.md](../../design/protection-and-safety.md). Reviewers ran with fresh context and direct dispatch ([egm/README](../README.md)). Resolution follows `egm_resolve`: **FIX** (applied), **CONTEST** (kept, with evidence), **Q/X** (raised to the owner or the master's owner).
 
 ## Pre-review change

@@ -10,7 +10,9 @@
 
 > **Amendment 9 December 2026 (checked against agentic-desk c1fb855; record: [2026-12-09-reality-check](../consistency/2026-12-09-reality-check.md)):** In simple mode (D-053) the strategy host and cognition reach the kernel and the review socket with token identity, so they need no `SO_PEERCRED` (`bootstrap.py` `_channel_mode`, `_client_auth`; E-37). Every service also ends on Windows' SIGBREAK; a serving strategy host takes the default SIGBREAK, so Windows stops it at once (review INT-5); cognition and the observer wait for their stop in short timed waits (`platform/process.py` `wait_for_stop`). Linux is unchanged. The AI twin and MCP are not in simple mode's start plan (D-053). No strategy, score or threshold changed.
 
-* **Status:** proposed (package spec), deepened from the stub this file was when the SLICE-09 design was written (2026-10-30), together with the [SLICE-09 slice file](../plan/slices/SLICE-09-strategies-and-cognition.md). Not yet reviewed by fresh EGM reviewers; the slice file's cycle does that before step 1 is built. Implements accepted master decisions; adds no new ones. Depth follows slices (`README.md:1133`).
+> **Amendment 10 December 2026 (checked against agentic-desk eaae6632):** No strategy, worker or cognition code changed since c1fb855. Found on this pass, true since 27 November 2026: the strategy desk's files (D-033) are in `strategies/` but not in [Retained strategies](#retained-strategies-strategiesbuyer_edgepy-strategiesema_crosspy). `kit_v1.py` holds eight indicator functions a strategy may import (standard library only, bit for bit with the indicator library, `tests/unit/test_kit_parity.py`; frozen by a byte pin, `tests/unit/test_kit_frozen.py`; a fix is a new `kit_v2.py`). `emax_base_v1.py` is a frozen EMA-cross base with no descriptor; `emax_9_21.py` is an overlay at authority `none` with no profile row, so it never runs (`tests/unit/test_emax_variants.py`). They change no bound strategy and none of the three pinned candidate ids (`tests/unit/test_identity_pins.py`). The lab commands that make them are a development tool (`.claude/skills/at-dev/scripts/strategy_lab.py`, class [D]). Also in the package and named only by their slices: `ai_buyer_edge_team.py` (the twin's team and prompt as literals, SLICE-17 step 3) and `buyer_edge_features.py` (BuyerEdge's statistics as declared features, SLICE-17 step 2).
+
+* **Status:** proposed (package spec), deepened from the stub this file was when the SLICE-09 design was written (2026-10-30), together with the [SLICE-09 slice file](../plan/history/SLICE-09-strategies-and-cognition.md). Not yet reviewed by fresh EGM reviewers; the slice file's cycle does that before step 1 is built. Implements accepted master decisions; adds no new ones. Depth follows slices (`README.md:1133`).
 * **Precedence:** master README, then ROADMAP, then this file. A disagreement is an X item in [master-contradictions](../consistency/master-contradictions.md), never an edit here. The owner's [standing rules](../decisions/owner-answers-2026-10-27.md#standing-rules-2026-10-30) apply: where a choice touches money, legacy's live behaviour at 445eb116 is kept, and the slice file logs it as a **Fork call**.
 * **Specified here (exclusive), and where:**
 
@@ -292,7 +294,7 @@ A review produced for intent digest `d1` is submitted for an entry whose intent 
 
 ### The AI twin of BuyerEdge and late starts (SLICE-17, SLICE-16; as built 2026-11-14)
 
-Added after the build; the slice files are the record ([SLICE-17](../plan/slices/SLICE-17-ai-twin-of-buyer-edge.md), [SLICE-16](../plan/slices/SLICE-16-start-at-any-time.md)).
+Added after the build; the slice files are the record ([SLICE-17](../plan/slices/SLICE-17-ai-twin-of-buyer-edge.md), [SLICE-16](../plan/history/SLICE-16-start-at-any-time.md)).
 
 * **Declared inputs.** `RoleSpec.features` (optional, `cognition/blueprint.py`) names entries of `cognition/tools.py` `FEATURE_NAMES`; `role_inputs` shows a role only its declared features, each with its source and instant. A legacy-shaped blueprint keeps its shape and digest.
 * **The twin `ai_buyer_edge`** (`strategies/ai_buyer_edge.py`, `decision_method: model`) scores every bar with its own BuyerEdge scorer, asks the model only on bars its consult filter passes, and answers CE, PE or abstain with a conviction and a reason. It never chooses strike, size, price or stop. A failed call abstains.
@@ -374,7 +376,7 @@ The OS part of D09 (service identity, mounts, egress, descendant limits) is prov
 | Slice | Delivers | Proofs |
 |---|---|---|
 | SLICE-01…SLICE-08 | A fixed `Intent` and recorded `Review` from fixtures; the kernel's review application (SLICE-04) | (PRF-ADM-01, PRF-ADM-02) |
-| SLICE-09 | Everything in this file, in the [slice file's steps](../plan/slices/SLICE-09-strategies-and-cognition.md#steps); the kernel's decision record and `setup_fresh` derivation, once carried into the intent spec | PRF-STR-01…09, PRF-STR-11; PRF-STR-10 with recorded sessions (slice file) |
+| SLICE-09 | Everything in this file, in the [slice file's steps](../plan/history/SLICE-09-strategies-and-cognition.md#steps); the kernel's decision record and `setup_fresh` derivation, once carried into the intent spec | PRF-STR-01…09, PRF-STR-11; PRF-STR-10 with recorded sessions (slice file) |
 | SLICE-10 | The authenticated channel for the host and cognition; the human route for exit advice | (SLICE-10's) |
 | SLICE-11 | The services for the strategy host and cognition; D09's OS enforcement | `tests/isolation/test_resource_storage_scope.py` |
 | SLICE-12 | Memory, reflection, the research-job port | (SLICE-12's) |

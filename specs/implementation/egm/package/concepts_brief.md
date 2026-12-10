@@ -1,5 +1,7 @@
 # AutonomousTrading specification and implementation-plan package
 
+> **Status — 10 December 2026:** **Finished history.** The brainstorm brief of 26 October 2026 that shaped the package; the owner adopted its re-cut then. Record: [2026-12-10-plan-reality-check](../../consistency/2026-12-10-plan-reality-check.md).
+
 * **Author:** EGM synthesizer, for Manoj Verma
 * **Date:** 2026-10-26
 * **Mode:** BRAINSTORM. Six Goldfish lenses: design, codebase details, zoom-out, comprehension, implementation readiness, structural.

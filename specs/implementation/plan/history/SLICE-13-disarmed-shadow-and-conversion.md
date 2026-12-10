@@ -1,5 +1,7 @@
 # SLICE-13 — Disarmed shadow, compatibility projections and conversion method
 
+> **Status — 10 December 2026 (plan against reality: the code at `agentic-desk` `eaae6632` and its git log, the register and `docs/decisions.md`; record: [2026-12-10-plan-reality-check](../../consistency/2026-12-10-plan-reality-check.md)):** **Dropped.** Steps 1–5 were built (`e7f7d135` to `37755864`, 4 November 2026; merged `f3fe4431`, 12 November) and removed by D-015 (`d0133c52`, 19 November). What survives (`adapters/legacy_market.py`, the replay harness) is described by SLICE-15 and SLICE-16. Already in history.
+
 > **Owner note — 25 November 2026 (status, checked against the source repository and the server):** Superseded by D-015 (19 November 2026): the shadow, the legacy adapters, the `orders/1` projection and the importer were removed (source `d0133c5`). Only `legacy_market.py` and the replay harness remain. Kept as history; the code still cites it.
 
 > **Owner note — 26 November 2026 (where the live content is):** the surviving code is `adapters/legacy_market.py` (test `tests/unit/test_legacy_market.py`) and the replay harness (`tests/replay/replay_harness.py`); both are described by SLICE-15 and SLICE-16 for current use. Source and test files still cite this slice by name, so it stays as history (three-question doc test: referenced).
@@ -29,7 +31,7 @@
 
 * **SLICE-11:** the recovery set, backup, restore, anchors, the production lease store and the D10 rehearsal (steps 8 and 11); staging the candidate on the production host (step 10, owner's word). The shadow does not need step 10: it installs the candidate wheel under its own root.
 * **SLICE-14:** the production ledger's import, the key replacement, the cutover and the retirement of the old route; legacy's units are never stopped here.
-* **SLICE-12 and the owner:** importing the deployed research custody chain and trial records (research is deferred in the first release; reading research custody waits for the owner's word, [SLICE-12](../slices/SLICE-12-research-rl-custody-promotion.md)). The readers for those formats are SLICE-12's.
+* **SLICE-12 and the owner:** importing the deployed research custody chain and trial records (research is deferred in the first release; reading research custody waits for the owner's word, [SLICE-12](../history/SLICE-12-research-rl-custody-promotion.md)). The readers for those formats are SLICE-12's.
 * **Integration edits outside this file and the spec,** made when each step is reviewed: the [ledger spec](../../design/ledger-and-atomic-transaction.md) event catalogue and `resources/events.schema.json` (`IMPORT_BOUNDARY_PINNED`, `LEGACY_RECORD_IMPORTED`, `LEGACY_RECORD_REJECTED`, `LEGACY_RECORD_QUARANTINED`, `IMPORT_COMPLETED`; the `import_manifest` row now specified); the [configuration spec](../../design/configuration-artifacts-release.md) composition table (`shadow`, the migration composition); the [runtime spec](../../design/runtime-isolation-observability-deployment.md) storage-class table (a derived class for `paths.compat` and the shadow root); the module index (tree deltas T-90…T-95, T-99…T-104, T-106, T-107 and T-112…T-117); the traceability rows for REQ-MIG-011…013 and every REQ-MIG proof; the delivery plan's SLICE-13 row and task rows.
 
 ## Steps

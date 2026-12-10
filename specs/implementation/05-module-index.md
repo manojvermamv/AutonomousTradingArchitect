@@ -6,6 +6,8 @@ Status: **proposed**, non-normative. The canonical, fully commented target tree 
 
 > **Amendment 9 December 2026 (checked against agentic-desk c1fb855; record: [2026-12-09-reality-check](consistency/2026-12-09-reality-check.md)):** Modules added since (D-053 and 8 December 2026), none in README §6: `platform/fs.py` (the file helpers), `platform/home.py` (`AT_HOME`, `install_mode`), `platform/identity.py` (peercred or token), `platform/process.py` (the process seam), `platform/runner.py` (simple mode's supervisor), `platform/quickstart.py` (`at quickstart`), `operations/ok.py` (`at ok`), `settings/derived.py` (derived policy digests, simple mode), `resources/simple.yaml` (simple mode's layer); `operations/process_plan.py` now also holds the units' restart and timer rules as data. The release installs `deploy/host/at-trading-work-probe`. Specified in the [runtime](design/runtime-isolation-observability-deployment.md), [security](design/security-and-operator.md) and [configuration](design/configuration-artifacts-release.md) amendments of the same date.
 
+> **Amendment 10 December 2026 (checked against agentic-desk eaae6632, not yet released):** one module added, not in README §6: `operations/host_checks.py` (D-054), the host readiness notes (systemd not running or starting, a path on the Windows drive, WSL that Windows may stop) that `at ok` shows in its "This machine" block and `health.sh` prints; advice only, it never gates a send, reads OpenAlgo or adds a setting.
+
 ## Columns
 
 | Column | Meaning |
@@ -117,40 +119,40 @@ These are files the slices need that README §6 does not list (T-01…T-23). T-0
 | T-26 | `tests/fixtures/planner_parity_445eb116.json` | SLICE-04 | Legacy planner inputs and outputs generated once from `OA@445eb116`: the step 3 golden parity cases (PRF-ADM-03) |
 | T-27 | `src/autonomous_trading/resources/migrations/004_safety.sql` | SLICE-05 | The `safety_state` table of `kernel.safety` (as T-24) |
 | T-28 | `src/autonomous_trading/resources/migrations/005_reconciliation.sql` | SLICE-07 | The `position` and `reconciliation_fact` tables (as T-24) |
-| T-32 | `src/autonomous_trading/kernel/trail.py` | SLICE-06 | The premium ladder ported unchanged from legacy `trail.py`, kept apart from `kernel/protection.py` so its parity is checked on its own ([SLICE-06 step 1](plan/slices/SLICE-06-protection-and-safety.md#step-1--the-ladder-protection-state-and-the-derived-leg)) |
-| T-33 | `tests/fixtures/trail_parity_445eb116.json` | SLICE-06 | Golden ladder cases generated once from `OA@445eb116` (as T-26) ([SLICE-06 step 1](plan/slices/SLICE-06-protection-and-safety.md#step-1--the-ladder-protection-state-and-the-derived-leg)) |
-| T-35 | `scripts/gen_trail_parity.py@56665df` (removed by D-039) | SLICE-06 | The golden-case generator, run once against a legacy checkout, never in the suite ([SLICE-06 step 1](plan/slices/SLICE-06-protection-and-safety.md#step-1--the-ladder-protection-state-and-the-derived-leg)) |
-| T-36 | `tests/unit/test_protection_loop.py` | SLICE-06 | The protection loop's tests under `stop_on_fill`, in place of the step's planned `tests/integration/test_protection_kernel.py` ([SLICE-06 step 2 as built](plan/slices/SLICE-06-protection-and-safety.md#step-2-as-built)) |
-| T-37 | `tests/unit/test_protection_basket.py` | SLICE-06 | The basket placement's tests ([SLICE-06 step 3](plan/slices/SLICE-06-protection-and-safety.md#step-3--basket-placement)) |
-| T-38 | `scripts/measure_protection.py` | SLICE-06 | The evaluation-cost measurement (PRF-PRT-10, class M): writes or checks the baseline, never part of the suite's timing ([SLICE-06 step 5](plan/slices/SLICE-06-protection-and-safety.md#step-5--gaps-continuity-cost-and-the-recovery-checks)) |
-| T-39 | `tests/baselines/protection_eval.json` | SLICE-06 | The recorded baseline with its workload, machine and commit ([SLICE-06 step 5](plan/slices/SLICE-06-protection-and-safety.md#step-5--gaps-continuity-cost-and-the-recovery-checks)) |
-| T-40 | `tests/unit/test_market_windows.py` | SLICE-08 | Calendar, windows, tick lifting and the fold, with POL-019 and Q-030 ([SLICE-08 step 1](plan/slices/SLICE-08-market-data-and-views.md#step-1--calendar-windows-and-bars)) |
-| T-41 | `tests/fixtures/market/fold_golden.json` | SLICE-08 | Golden folds generated once from legacy's `_fold` ([SLICE-08 step 1](plan/slices/SLICE-08-market-data-and-views.md#tests)) |
-| T-42 | `scripts/gen_fold_parity.py@56665df` (removed by D-039) | SLICE-08 | The golden-fold generator, run once against a legacy checkout, never in the suite ([SLICE-08 step 1](plan/slices/SLICE-08-market-data-and-views.md#tests)) |
-| T-43 | `tests/unit/test_market_ingest.py` | SLICE-08 | The merge, coverage and publication ([SLICE-08 step 2](plan/slices/SLICE-08-market-data-and-views.md#step-2--store-ingestion-and-publication)) |
-| T-44 | `tests/unit/test_market_view.py` | SLICE-08 | Stable views and corrections ([SLICE-08 step 3](plan/slices/SLICE-08-market-data-and-views.md#step-3--views-and-quality)) |
-| T-45 | `tests/unit/test_market_quality.py` | SLICE-08 | Quality against declared requirements ([SLICE-08 step 3](plan/slices/SLICE-08-market-data-and-views.md#step-3--views-and-quality)) |
-| T-46 | `tests/integration/test_market_port.py` | SLICE-08 | The kernel's port over the store ([SLICE-08 step 5](plan/slices/SLICE-08-market-data-and-views.md#step-5--the-kernels-port-outline)) |
-| T-50 | `tests/unit/test_strategy_registry.py` | SLICE-09 | The registry (PRF-STR-01) ([SLICE-09](plan/slices/SLICE-09-strategies-and-cognition.md)) |
-| T-51 | `tests/unit/test_strategy_invocation.py` | SLICE-09 | Invocations, one view per trigger, handoff (PRF-STR-02) ([SLICE-09](plan/slices/SLICE-09-strategies-and-cognition.md)) |
-| T-52 | `tests/unit/test_buyer_edge_parity.py` | SLICE-09 | BuyerEdge parity walks (PRF-STR-04) ([SLICE-09](plan/slices/SLICE-09-strategies-and-cognition.md)) |
-| T-53 | `tests/fixtures/strategies/buyer_edge_golden.json` | SLICE-09 | Golden walks generated once from legacy ([SLICE-09](plan/slices/SLICE-09-strategies-and-cognition.md)) |
-| T-54 | `scripts/gen_buyer_edge_parity.py@56665df` (removed by D-039) | SLICE-09 | The golden generator, run once against a legacy checkout, never in the suite ([SLICE-09](plan/slices/SLICE-09-strategies-and-cognition.md)) |
-| T-55 | `tests/unit/test_cognition_assembly.py` | SLICE-09 | Typed team assembly (PRF-STR-05) ([SLICE-09](plan/slices/SLICE-09-strategies-and-cognition.md)) |
-| T-56 | `tests/unit/test_provider_records.py` | SLICE-09 | Provider and run records, replay (PRF-STR-06) ([SLICE-09](plan/slices/SLICE-09-strategies-and-cognition.md)) |
-| T-57 | `tests/integration/test_review_producer.py` | SLICE-09 | The review producer (PRF-STR-07) ([SLICE-09](plan/slices/SLICE-09-strategies-and-cognition.md)) |
-| T-58 | `tests/unit/test_model_strategy.py` | SLICE-09 | Model strategy proposals (PRF-STR-08) ([SLICE-09](plan/slices/SLICE-09-strategies-and-cognition.md)) |
-| T-59 | `deploy/systemd/at-strategy-host@.service`, `at-strategy-host@.timer` | SLICE-11 | The strategy host's unit, as built a template per strategy with its timer: README §6 has none; legacy's unit name until renamed apart (owner, 13 November 2026) ([SLICE-09](plan/slices/SLICE-09-strategies-and-cognition.md)) |
-| T-60 | `tests/unit/test_operator_authorization.py` | SLICE-10 | Requests and confirmations (PRF-SEC-01, -02) ([SLICE-10](plan/slices/SLICE-10-security-and-operator.md)) |
-| T-61 | `tests/unit/test_secret_references.py` | SLICE-10 | Secret references (PRF-SEC-04) ([SLICE-10](plan/slices/SLICE-10-security-and-operator.md)) |
-| T-62 | `tests/integration/test_unix_channel.py` | SLICE-10 | The local sockets, Linux only (PRF-SEC-05) ([SLICE-10](plan/slices/SLICE-10-security-and-operator.md)) |
-| T-63 | `tests/integration/test_operator_commands.py` | SLICE-10 | Operator commands end to end (PRF-SEC-06) ([SLICE-10](plan/slices/SLICE-10-security-and-operator.md)) |
-| T-64 | `tests/integration/test_owner_api.py` | SLICE-10 | The owner API (PRF-SEC-07) ([SLICE-10](plan/slices/SLICE-10-security-and-operator.md)) |
-| T-65 | `tests/integration/test_mcp_surface.py` | SLICE-10 | The MCP surface (PRF-SEC-08) ([SLICE-10](plan/slices/SLICE-10-security-and-operator.md)) |
-| T-66 | `tests/contracts/test_operator_ui_routes.py` | SLICE-10 | The operator UI's routes (PRF-SEC-11) ([SLICE-10](plan/slices/SLICE-10-security-and-operator.md)) |
-| T-67 | `src/autonomous_trading/resources/migrations/007_security.sql` | SLICE-10 | The `operator_request` table; the number is the next free one at build ([SLICE-10](plan/slices/SLICE-10-security-and-operator.md)) |
-| T-68 | `tests/integration/test_kill_inputs.py` | SLICE-10 | Kill inputs (PRF-SEC-12) ([SLICE-10](plan/slices/SLICE-10-security-and-operator.md)) |
-| T-69 | `tests/integration/test_operator_routes.py` | SLICE-10 | Legacy owner mutations (PRF-SEC-13) ([SLICE-10](plan/slices/SLICE-10-security-and-operator.md)) |
+| T-32 | `src/autonomous_trading/kernel/trail.py` | SLICE-06 | The premium ladder ported unchanged from legacy `trail.py`, kept apart from `kernel/protection.py` so its parity is checked on its own ([SLICE-06 step 1](plan/history/SLICE-06-protection-and-safety.md#step-1--the-ladder-protection-state-and-the-derived-leg)) |
+| T-33 | `tests/fixtures/trail_parity_445eb116.json` | SLICE-06 | Golden ladder cases generated once from `OA@445eb116` (as T-26) ([SLICE-06 step 1](plan/history/SLICE-06-protection-and-safety.md#step-1--the-ladder-protection-state-and-the-derived-leg)) |
+| T-35 | `scripts/gen_trail_parity.py@56665df` (removed by D-039) | SLICE-06 | The golden-case generator, run once against a legacy checkout, never in the suite ([SLICE-06 step 1](plan/history/SLICE-06-protection-and-safety.md#step-1--the-ladder-protection-state-and-the-derived-leg)) |
+| T-36 | `tests/unit/test_protection_loop.py` | SLICE-06 | The protection loop's tests under `stop_on_fill`, in place of the step's planned `tests/integration/test_protection_kernel.py` ([SLICE-06 step 2 as built](plan/history/SLICE-06-protection-and-safety.md#step-2-as-built)) |
+| T-37 | `tests/unit/test_protection_basket.py` | SLICE-06 | The basket placement's tests ([SLICE-06 step 3](plan/history/SLICE-06-protection-and-safety.md#step-3--basket-placement)) |
+| T-38 | `scripts/measure_protection.py` | SLICE-06 | The evaluation-cost measurement (PRF-PRT-10, class M): writes or checks the baseline, never part of the suite's timing ([SLICE-06 step 5](plan/history/SLICE-06-protection-and-safety.md#step-5--gaps-continuity-cost-and-the-recovery-checks)) |
+| T-39 | `tests/baselines/protection_eval.json` | SLICE-06 | The recorded baseline with its workload, machine and commit ([SLICE-06 step 5](plan/history/SLICE-06-protection-and-safety.md#step-5--gaps-continuity-cost-and-the-recovery-checks)) |
+| T-40 | `tests/unit/test_market_windows.py` | SLICE-08 | Calendar, windows, tick lifting and the fold, with POL-019 and Q-030 ([SLICE-08 step 1](plan/history/SLICE-08-market-data-and-views.md#step-1--calendar-windows-and-bars)) |
+| T-41 | `tests/fixtures/market/fold_golden.json` | SLICE-08 | Golden folds generated once from legacy's `_fold` ([SLICE-08 step 1](plan/history/SLICE-08-market-data-and-views.md#tests)) |
+| T-42 | `scripts/gen_fold_parity.py@56665df` (removed by D-039) | SLICE-08 | The golden-fold generator, run once against a legacy checkout, never in the suite ([SLICE-08 step 1](plan/history/SLICE-08-market-data-and-views.md#tests)) |
+| T-43 | `tests/unit/test_market_ingest.py` | SLICE-08 | The merge, coverage and publication ([SLICE-08 step 2](plan/history/SLICE-08-market-data-and-views.md#step-2--store-ingestion-and-publication)) |
+| T-44 | `tests/unit/test_market_view.py` | SLICE-08 | Stable views and corrections ([SLICE-08 step 3](plan/history/SLICE-08-market-data-and-views.md#step-3--views-and-quality)) |
+| T-45 | `tests/unit/test_market_quality.py` | SLICE-08 | Quality against declared requirements ([SLICE-08 step 3](plan/history/SLICE-08-market-data-and-views.md#step-3--views-and-quality)) |
+| T-46 | `tests/integration/test_market_port.py` | SLICE-08 | The kernel's port over the store ([SLICE-08 step 5](plan/history/SLICE-08-market-data-and-views.md#step-5--the-kernels-port-outline)) |
+| T-50 | `tests/unit/test_strategy_registry.py` | SLICE-09 | The registry (PRF-STR-01) ([SLICE-09](plan/history/SLICE-09-strategies-and-cognition.md)) |
+| T-51 | `tests/unit/test_strategy_invocation.py` | SLICE-09 | Invocations, one view per trigger, handoff (PRF-STR-02) ([SLICE-09](plan/history/SLICE-09-strategies-and-cognition.md)) |
+| T-52 | `tests/unit/test_buyer_edge_parity.py` | SLICE-09 | BuyerEdge parity walks (PRF-STR-04) ([SLICE-09](plan/history/SLICE-09-strategies-and-cognition.md)) |
+| T-53 | `tests/fixtures/strategies/buyer_edge_golden.json` | SLICE-09 | Golden walks generated once from legacy ([SLICE-09](plan/history/SLICE-09-strategies-and-cognition.md)) |
+| T-54 | `scripts/gen_buyer_edge_parity.py@56665df` (removed by D-039) | SLICE-09 | The golden generator, run once against a legacy checkout, never in the suite ([SLICE-09](plan/history/SLICE-09-strategies-and-cognition.md)) |
+| T-55 | `tests/unit/test_cognition_assembly.py` | SLICE-09 | Typed team assembly (PRF-STR-05) ([SLICE-09](plan/history/SLICE-09-strategies-and-cognition.md)) |
+| T-56 | `tests/unit/test_provider_records.py` | SLICE-09 | Provider and run records, replay (PRF-STR-06) ([SLICE-09](plan/history/SLICE-09-strategies-and-cognition.md)) |
+| T-57 | `tests/integration/test_review_producer.py` | SLICE-09 | The review producer (PRF-STR-07) ([SLICE-09](plan/history/SLICE-09-strategies-and-cognition.md)) |
+| T-58 | `tests/unit/test_model_strategy.py` | SLICE-09 | Model strategy proposals (PRF-STR-08) ([SLICE-09](plan/history/SLICE-09-strategies-and-cognition.md)) |
+| T-59 | `deploy/systemd/at-strategy-host@.service`, `at-strategy-host@.timer` | SLICE-11 | The strategy host's unit, as built a template per strategy with its timer: README §6 has none; legacy's unit name until renamed apart (owner, 13 November 2026) ([SLICE-09](plan/history/SLICE-09-strategies-and-cognition.md)) |
+| T-60 | `tests/unit/test_operator_authorization.py` | SLICE-10 | Requests and confirmations (PRF-SEC-01, -02) ([SLICE-10](plan/history/SLICE-10-security-and-operator.md)) |
+| T-61 | `tests/unit/test_secret_references.py` | SLICE-10 | Secret references (PRF-SEC-04) ([SLICE-10](plan/history/SLICE-10-security-and-operator.md)) |
+| T-62 | `tests/integration/test_unix_channel.py` | SLICE-10 | The local sockets, Linux only (PRF-SEC-05) ([SLICE-10](plan/history/SLICE-10-security-and-operator.md)) |
+| T-63 | `tests/integration/test_operator_commands.py` | SLICE-10 | Operator commands end to end (PRF-SEC-06) ([SLICE-10](plan/history/SLICE-10-security-and-operator.md)) |
+| T-64 | `tests/integration/test_owner_api.py` | SLICE-10 | The owner API (PRF-SEC-07) ([SLICE-10](plan/history/SLICE-10-security-and-operator.md)) |
+| T-65 | `tests/integration/test_mcp_surface.py` | SLICE-10 | The MCP surface (PRF-SEC-08) ([SLICE-10](plan/history/SLICE-10-security-and-operator.md)) |
+| T-66 | `tests/contracts/test_operator_ui_routes.py` | SLICE-10 | The operator UI's routes (PRF-SEC-11) ([SLICE-10](plan/history/SLICE-10-security-and-operator.md)) |
+| T-67 | `src/autonomous_trading/resources/migrations/007_security.sql` | SLICE-10 | The `operator_request` table; the number is the next free one at build ([SLICE-10](plan/history/SLICE-10-security-and-operator.md)) |
+| T-68 | `tests/integration/test_kill_inputs.py` | SLICE-10 | Kill inputs (PRF-SEC-12) ([SLICE-10](plan/history/SLICE-10-security-and-operator.md)) |
+| T-69 | `tests/integration/test_operator_routes.py` | SLICE-10 | Legacy owner mutations (PRF-SEC-13) ([SLICE-10](plan/history/SLICE-10-security-and-operator.md)) |
 | T-70 | `src/autonomous_trading/kernel/host.py` | SLICE-11 | The kernel host loop (carried from SLICE-05, -06, -07) ([SLICE-11](plan/slices/SLICE-11-packaging-release-supervision.md)) |
 | T-71 | `src/autonomous_trading/operations/observer.py` | SLICE-11 | The observation mediator, only if TASK-S07-06 proves no read-only credential ([SLICE-11](plan/slices/SLICE-11-packaging-release-supervision.md)) |
 | T-72 | `deploy/systemd/at-observer.service` | SLICE-11 | The mediator's unit, on the same condition ([SLICE-11](plan/slices/SLICE-11-packaging-release-supervision.md)) |
@@ -161,23 +163,23 @@ These are files the slices need that README §6 does not list (T-01…T-23). T-0
 | T-77 | `tests/contracts/test_rendered_units.py` | SLICE-11 | Rendered units (PRF-CFG-06, PRF-OPS-07) ([SLICE-11](plan/slices/SLICE-11-packaging-release-supervision.md)) |
 | T-78 | `tests/unit/test_telemetry.py@d16c103a` | SLICE-11 | Telemetry (PRF-OPS-06) ([SLICE-11](plan/slices/SLICE-11-packaging-release-supervision.md)) |
 | T-79 | `deploy/systemd/at.slice` | SLICE-11 | One parent slice for optional work ([SLICE-11](plan/slices/SLICE-11-packaging-release-supervision.md)) |
-| T-80 | `tests/unit/test_custody_ledger.py` | SLICE-12 | Custody (PRF-RES-01) ([SLICE-12](plan/slices/SLICE-12-research-rl-custody-promotion.md)) |
-| T-81 | `tests/unit/test_research_attempts.py` | SLICE-12 | Trials and attempts (PRF-RES-04, -05) ([SLICE-12](plan/slices/SLICE-12-research-rl-custody-promotion.md)) |
-| T-82 | `tests/unit/test_cognition_memory.py` | SLICE-12 | Memory and reflection (PRF-RES-13) ([SLICE-12](plan/slices/SLICE-12-research-rl-custody-promotion.md)) |
-| T-83 | `tests/integration/test_research_worker.py` | SLICE-12 | Research workers (PRF-RES-06) ([SLICE-12](plan/slices/SLICE-12-research-rl-custody-promotion.md)) |
-| T-84 | `tests/unit/test_dataset_fitting.py` | SLICE-12 | Datasets and fit records (PRF-RES-07) ([SLICE-12](plan/slices/SLICE-12-research-rl-custody-promotion.md)) |
-| T-85 | `tests/unit/test_candidate_freeze.py` | SLICE-12 | Candidate freeze and identity (PRF-RES-08) ([SLICE-12](plan/slices/SLICE-12-research-rl-custody-promotion.md)) |
-| T-86 | `tests/fixtures/research/legacy_identity_445eb116.json` | SLICE-12 | Legacy identity golden values ([SLICE-12](plan/slices/SLICE-12-research-rl-custody-promotion.md)) |
-| T-87 | `scripts/gen_research_parity.py@56665df` (removed by D-039) | SLICE-12 | The golden generator, run once against a legacy checkout ([SLICE-12](plan/slices/SLICE-12-research-rl-custody-promotion.md)) |
-| T-88 | `tests/unit/test_promotion_gate.py` | SLICE-12 | The directional gate and bar (PRF-RES-09) ([SLICE-12](plan/slices/SLICE-12-research-rl-custody-promotion.md)) |
-| T-89 | `tests/unit/test_rl_research.py` | SLICE-12 | RL research (PRF-RES-11) ([SLICE-12](plan/slices/SLICE-12-research-rl-custody-promotion.md)) |
+| T-80 | `tests/unit/test_custody_ledger.py` | SLICE-12 | Custody (PRF-RES-01) ([SLICE-12](plan/history/SLICE-12-research-rl-custody-promotion.md)) |
+| T-81 | `tests/unit/test_research_attempts.py` | SLICE-12 | Trials and attempts (PRF-RES-04, -05) ([SLICE-12](plan/history/SLICE-12-research-rl-custody-promotion.md)) |
+| T-82 | `tests/unit/test_cognition_memory.py` | SLICE-12 | Memory and reflection (PRF-RES-13) ([SLICE-12](plan/history/SLICE-12-research-rl-custody-promotion.md)) |
+| T-83 | `tests/integration/test_research_worker.py` | SLICE-12 | Research workers (PRF-RES-06) ([SLICE-12](plan/history/SLICE-12-research-rl-custody-promotion.md)) |
+| T-84 | `tests/unit/test_dataset_fitting.py` | SLICE-12 | Datasets and fit records (PRF-RES-07) ([SLICE-12](plan/history/SLICE-12-research-rl-custody-promotion.md)) |
+| T-85 | `tests/unit/test_candidate_freeze.py` | SLICE-12 | Candidate freeze and identity (PRF-RES-08) ([SLICE-12](plan/history/SLICE-12-research-rl-custody-promotion.md)) |
+| T-86 | `tests/fixtures/research/legacy_identity_445eb116.json` | SLICE-12 | Legacy identity golden values ([SLICE-12](plan/history/SLICE-12-research-rl-custody-promotion.md)) |
+| T-87 | `scripts/gen_research_parity.py@56665df` (removed by D-039) | SLICE-12 | The golden generator, run once against a legacy checkout ([SLICE-12](plan/history/SLICE-12-research-rl-custody-promotion.md)) |
+| T-88 | `tests/unit/test_promotion_gate.py` | SLICE-12 | The directional gate and bar (PRF-RES-09) ([SLICE-12](plan/history/SLICE-12-research-rl-custody-promotion.md)) |
+| T-89 | `tests/unit/test_rl_research.py` | SLICE-12 | RL research (PRF-RES-11) ([SLICE-12](plan/history/SLICE-12-research-rl-custody-promotion.md)) |
 | T-90 | `src/autonomous_trading/adapters/lease_store.py` | SLICE-11 | The off-host send-lease store adapter; its directory store serves the tests and SLICE-13's shadow ([SLICE-11 step 8](plan/slices/SLICE-11-packaging-release-supervision.md#step-8--recovery-set-backup-restore-and-the-lease-store-off-production), [SLICE-13](plan/slices/SLICE-13-disarmed-shadow-and-conversion.md)) |
 | T-91 | `src/autonomous_trading/resources/migrations/010_import.sql` | SLICE-13 | The importer's accounting tables (010: 009 is SLICE-12's promotion) ([SLICE-13](plan/slices/SLICE-13-disarmed-shadow-and-conversion.md)) |
 | T-92 | `tests/recovery/test_recovery_set.py` | SLICE-11 | The recovery set and restore verification ([SLICE-11 step 8](plan/slices/SLICE-11-packaging-release-supervision.md#step-8--recovery-set-backup-restore-and-the-lease-store-off-production)) |
 | T-93 | `tests/fixtures/legacy_stores` | SLICE-13 | Small legacy store fixtures, generated once ([SLICE-13](plan/slices/SLICE-13-disarmed-shadow-and-conversion.md)) |
 | T-94 | `scripts/gen_legacy_fixtures.py@3f2b09b` | SLICE-13 | The legacy fixture generator, run once against a legacy checkout ([SLICE-13](plan/slices/SLICE-13-disarmed-shadow-and-conversion.md)) |
 | T-95 | `tests/recovery/test_initial_cutover.py@3f2b09b` | SLICE-14 | The cutover states, go-back and fence (PRF-MIG-13) ([SLICE-14](plan/slices/SLICE-14-initial-cutover.md)) |
-| T-96 | `src/autonomous_trading/resources/migrations/008_decisions.sql` | SLICE-09 | The kernel's `decision` table for `record_decision` and `setup_fresh` ([SLICE-09](plan/slices/SLICE-09-strategies-and-cognition.md)) |
+| T-96 | `src/autonomous_trading/resources/migrations/008_decisions.sql` | SLICE-09 | The kernel's `decision` table for `record_decision` and `setup_fresh` ([SLICE-09](plan/history/SLICE-09-strategies-and-cognition.md)) |
 | T-97 | `src/autonomous_trading/adapters/local_socket.py` | SLICE-11 | The local socket helpers (framing, peer credentials, socket checks) moved unchanged from `adapters/unix_channel.py`, so the supervisor reads the observer without loading the kernel channel ([SLICE-11 step 5](plan/slices/SLICE-11-packaging-release-supervision.md#step-5--the-observation-mediator)) |
 | T-98 | `src/autonomous_trading/adapters/openalgo_books.py` | SLICE-11 | OpenAlgo's four book reads with no order code: what the observation mediator loads ([SLICE-11 step 5](plan/slices/SLICE-11-packaging-release-supervision.md#step-5--the-observation-mediator)) |
 | T-99 | `src/autonomous_trading/adapters/legacy_copier.py@3f2b09b` | SLICE-13 | The shadow's copier of legacy's stores, refusing without an `isolated_work` report ([SLICE-13](plan/slices/SLICE-13-disarmed-shadow-and-conversion.md)) |
@@ -205,9 +207,9 @@ These are files the slices need that README §6 does not list (T-01…T-23). T-0
 | T-120 | `scripts/convert_recorded_days.py` | SLICE-15 | The five recorded days converted to replay data, labelled, in a separate directory (step 3) ([SLICE-15](plan/slices/SLICE-15-fresh-start.md)) |
 | T-121 | `scripts/rehearse_fresh_start.py` | SLICE-15 | The local first-install rehearsal and the measurement records (steps 4, 6) ([SLICE-15](plan/slices/SLICE-15-fresh-start.md)) |
 | T-122 | `tests/replay/` (`replay_harness.py`, `fake_openalgo.py`, `test_replayed_days.py`) | SLICE-15 | The converted-day replay: fake OpenAlgo, the kernel, market and BuyerEdge hosts, night skip; `replay` mark (step 4) ([SLICE-15](plan/slices/SLICE-15-fresh-start.md)) |
-| T-123 | `src/autonomous_trading/market/start_gate.py` | SLICE-16 | Legacy's calendar skip and preflight refusals before the strategy host starts (step 3) ([SLICE-16](plan/slices/SLICE-16-start-at-any-time.md)) |
-| T-124 | `src/autonomous_trading/research/windows.py` | SLICE-16 | Windowed research: half-open slices in the recorded session, no look-ahead, censored horizons, recorded in custody (step 5) ([SLICE-16](plan/slices/SLICE-16-start-at-any-time.md)) |
-| T-125 | `tests/replay/test_start_anytime.py`, `tests/integration/test_start_anytime_parts.py` | SLICE-16 | Late starts and mid-session restarts replayed; cognition (review and model proposal in flight), observer and research job restarted in process (step 4) ([SLICE-16](plan/slices/SLICE-16-start-at-any-time.md)) |
+| T-123 | `src/autonomous_trading/market/start_gate.py` | SLICE-16 | Legacy's calendar skip and preflight refusals before the strategy host starts (step 3) ([SLICE-16](plan/history/SLICE-16-start-at-any-time.md)) |
+| T-124 | `src/autonomous_trading/research/windows.py` | SLICE-16 | Windowed research: half-open slices in the recorded session, no look-ahead, censored horizons, recorded in custody (step 5) ([SLICE-16](plan/history/SLICE-16-start-at-any-time.md)) |
+| T-125 | `tests/replay/test_start_anytime.py`, `tests/integration/test_start_anytime_parts.py` | SLICE-16 | Late starts and mid-session restarts replayed; cognition (review and model proposal in flight), observer and research job restarted in process (step 4) ([SLICE-16](plan/history/SLICE-16-start-at-any-time.md)) |
 | T-126 | `src/autonomous_trading/strategies/buyer_edge_features.py` | SLICE-17 | BuyerEdge's statistics as a declared feature catalogue, each with source and instant (step 2) ([SLICE-17](plan/slices/SLICE-17-ai-twin-of-buyer-edge.md)) |
 | T-127 | `src/autonomous_trading/strategies/ai_buyer_edge.py`, `ai_buyer_edge_team.py` | SLICE-17 | The AI twin: model descriptor, shipped team and prompt, consult filter refusing unbound, observe-only (step 3) ([SLICE-17](plan/slices/SLICE-17-ai-twin-of-buyer-edge.md)) |
 | T-128 | `tests/replay/compare_twin.py`, `tests/replay/test_twin_replay.py` | SLICE-17 | BuyerEdge and the twin on one replay and the comparison report (step 4) ([SLICE-17](plan/slices/SLICE-17-ai-twin-of-buyer-edge.md)) |

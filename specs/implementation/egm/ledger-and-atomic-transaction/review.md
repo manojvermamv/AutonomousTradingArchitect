@@ -1,5 +1,7 @@
 # EGM review — ledger-and-atomic-transaction
 
+> **Status — 10 December 2026:** **Finished history.** The stage 5–8 review of October 2026; every finding was resolved then, and the spec it reviewed is built (its dated amendments carry what changed since). Record: [2026-12-10-plan-reality-check](../../consistency/2026-12-10-plan-reality-check.md).
+
 Process record (not normative). Target: [design/ledger-and-atomic-transaction.md](../../design/ledger-and-atomic-transaction.md). Resolution codes: **FIX** (applied), **CONTEST** (kept, with evidence), **Q/X** (raised).
 
 ## Stage 5 — initial zoom-out (0 Blocker, 8 Major, 2 Nit)
