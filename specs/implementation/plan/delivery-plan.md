@@ -147,7 +147,7 @@ Task IDs are stable. SLICE-01 tasks are its file rows. Tasks of a stub slice are
 | TASK-S10-06 | 10 | Operator commands and the owner API, relaying to the kernel | PRF-SEC-06, PRF-SEC-07 |
 | TASK-S10-07 | 10 | Every legacy owner mutation routed; the exit-advice application | PRF-SEC-13 |
 | TASK-S10-08 | 10 | The MCP tools; read versus disclose | PRF-SEC-08, PRF-SEC-09 |
-| TASK-S10-09 | 10 | Restore continuity through the security journal | PRF-SEC-10 |
+| TASK-S10-09 | 10 | Restore continuity through the security journal (retired 15 Dec 2026, D-079: a restore revokes every grant) | PRF-SEC-10 |
 | TASK-S10-10 | 10 | The legacy console moved into `operator_ui` | PRF-SEC-11 |
 | TASK-S11-01 | 11 | Installable artifact, entrypoints outside the checkout, `requirements.lock` | `README.md:1256` |
 | TASK-S11-02 | 11 | Settings resolver, immutability, bundle manifest | `README.md:1261-1262` |

@@ -107,7 +107,7 @@ The decision text is the requirement; the label is a reminder.
 
 * **Given** grant G was delegated, then revoked, then the host was lost; the restored ledger shows G unrevoked.
 * **When** recovery runs its continuity step.
-* **Then** with the security journal trusted by the owner and reachable, G is revoked again and other journal-confirmed grants are kept; with it unreachable, every restored delegated grant is revoked (`restore_unverified`) and the owner re-issues through the owner root. No confirmation or request consumed before the loss authorizes anything (PRF-SEC-10).
+* **Then** (as designed; since 15 December 2026, D-079, every restored grant is revoked and there is no journal) with the security journal trusted by the owner and reachable, G is revoked again and other journal-confirmed grants are kept; with it unreachable, every restored delegated grant is revoked (`restore_unverified`) and the owner re-issues through the owner root. No confirmation or request consumed before the loss authorizes anything (PRF-SEC-10).
 
 ### CUJ-SEC-5: The broker key is replaced
 
@@ -319,6 +319,12 @@ child_environment(parent_env, allowed) -> dict; scrub(text) -> str; redact(obj) 
 
 <a id="restore-continuity-interfacesauthorizationpy"></a>
 
+> **Retired 15 December 2026 (agentic-desk `docs/decisions.md` D-079, review W-07, owner):** the security journal was
+> never given an adapter and production composed none. Its port, view, catch-up, `SEC-R23`,
+> `RestoreMarker.journal_trusted` and the `confirm_grant` seam are removed; a restore now revokes every grant and every
+> standing mandate, and the owner issues again what should stand (as on 8 December 2026). `GRANT_REVOKED.journal`
+> stays in the event schema, always `null`. What follows in this section is the design as it stood, kept as history.
+
 Combined-F4 needs a record of authorization that a restored ledger cannot roll back. The interface and the check live in the kernel, not `interfaces/authorization.py`: `kernel.authority` appends before its own commit, and no kernel module may import `interfaces` (SLICE-10 step 9).
 
 * **Security journal.** An append-only, digest-chained list of `GRANT_ISSUED` and `GRANT_REVOKED` entries (grant ID, grant digest, ledger sequence), kept apart from the ledger. `SecurityJournal` (`kernel/ports.py`) has `append` and `entries`; the adapter chains, the kernel verifies the chain when it reads. `append` returns only once the entry is stored durably, and `entries()` never shrinks (SLICE-11's adapter).
@@ -380,7 +386,7 @@ SLICE-01…SLICE-09 use a test principal with a synthetic grant, injected by fix
 | `SEC-R20` (`advice_under_kill`) | An advice application while kill is engaged | `kernel.authority` |
 | `SEC-R21` (`ambiguous_target`) | A strategy maps to no session or to several | doors |
 | `SEC-R22` (`owner_absent`) | The route's owning module is not composed yet | doors |
-| `SEC-R23` (`journal_unreachable`) | A grant issue while a composed security journal cannot take its entry | `kernel.authority` |
+| `SEC-R23` (`journal_unreachable`; retired 15 Dec 2026, D-079) | A grant issue while a composed security journal cannot take its entry | `kernel.authority` |
 
 ### Event catalogue
 
@@ -438,7 +444,7 @@ SLICE-01…SLICE-09 use a test principal with a synthetic grant, injected by fix
 | `risk_guard.kill_switch`, `risk_guard.kill_switch_file` (alias `MCP_KILL_SWITCH_FILE`) | Kill inputs | Legacy keys and defaults `false` and `""` (`config/defaults.yaml:132-133`); an empty file path starts and raises `kill_file_unwatched` |
 | `secrets.<service>.<name>` | Secret references | Refusing for every credential a composition needs |
 | `security.journal` | The journal adapter | SLICE-11; absent: fail closed (F-SEC5) |
-| `RestoreMarker.journal_trusted` | The owner's word, at a restore, that the journal survived | Default false: fail closed on delegated grants |
+| `RestoreMarker.journal_trusted` (retired 15 Dec 2026, D-079) | The owner's word, at a restore, that the journal survived | Default false: fail closed on delegated grants |
 
 ## Reuse evidence
 

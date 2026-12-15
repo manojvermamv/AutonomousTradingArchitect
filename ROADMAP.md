@@ -282,7 +282,9 @@ Proved on the real bucket on 21 November 2026 (`scripts/verify_backup.py`): one 
 6. ~~The recorded calendar checked against NSE's list.~~ Done 20 November 2026; recheck each December.
 7. ~~The backup (D-017) bound and proved on the real bucket.~~ Done 21 November 2026 (D-017, D-018); nightly since.
 8. ~~The backup token off the machine (`backup.storage_credential_held_offbox`).~~ Closed 23 November 2026 (A1).
-9. `security.journal` is unbound, so every backup set records an `authorization_unavailable` gap. A note, not a fault
+9. ~~`security.journal` is unbound, so every backup set records an `authorization_unavailable` gap.~~ Closed 15
+   December 2026: the journal is retired (agentic-desk D-079, W-07); the setting, the gap and the backup's
+   `authorization` block are gone, and a restore revokes every grant. Kept as written: A note, not a fault
    (corrected 24 November 2026): no part of the running system writes a security journal (the off-host adapter of
    SLICE-11 step 8 was never built; the kernel starts with `journal=None`), every grant is also in the ledger the
    backup holds, and the owner issues a fresh grant each trading day. Build the adapter only with several operators or
