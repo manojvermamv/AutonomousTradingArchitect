@@ -22,7 +22,7 @@
   |---|---|
   | `interfaces/authorization.py` | [Channels and principals](#channels-and-principals-interfacesauthorizationpy), [Operator requests and confirmations](#operator-requests-and-confirmations-contractsidentitypy-interfacesauthorizationpy), [Read scope and disclosure](#read-scope-and-disclosure-interfacesauthorizationpy-interfacesmcppy), [Restore continuity](#restore-continuity-interfacesauthorizationpy) |
   | `interfaces/cli.py`, `interfaces/api.py` | [Operator commands](#operator-commands-interfacesclipy-interfacesapipy), [Other legacy owner mutations](#other-legacy-owner-mutations), [Owner API transport](#owner-api-transport-interfacesapipy) |
-  | `interfaces/command_registry.py`, `interfaces/command_contract.py`, `interfaces/command_domains.py`, `interfaces/legacy_commands.py`, `interfaces/interactive_cli.py` (D-051, 7 December 2026) | [The `at` command catalog](#the-at-command-catalog-interfacescommand_registrypy-d-051) |
+  | `interfaces/command_registry.py`, `interfaces/command_contract.py`, `interfaces/command_domains.py`, `interfaces/command_catalog.py`, `interfaces/interactive_cli.py` (D-051, 7 December 2026) | [The `at` command catalog](#the-at-command-catalog-interfacescommand_registrypy-d-051) |
   | `interfaces/mcp.py` | [MCP surface](#mcp-surface-interfacesmcppy) |
   | `adapters/unix_channel.py` | [The kernel's local channel](#the-kernels-local-channel-adaptersunix_channelpy) |
   | `settings/secrets.py` | [Secrets](#secrets-settingssecretspy) |
@@ -238,7 +238,7 @@ Added 7 December 2026 (D-051, `docs/decisions.md`). One catalog describes every 
 | The registry | `interfaces/command_registry.py` | One row per command; the meta rows `at catalog`, `at invoke` and `at interactive` |
 | The contract | `interfaces/command_contract.py` | The closed word lists (effects, approvals, outcomes, exit codes, channels) and the agent ceiling (`ceiling`): an agent may run only read rows, or offline local writes, with approval none and no protected group |
 | The domains | `interfaces/command_domains.py` | Loads each domain's `COMMANDS`; refuses a command outside its domain's planes, a duplicate id or argv, or a protected non-read row with no approval |
-| The older commands | `interfaces/legacy_commands.py` | Describes the older `at` leaves from their code. A door row names its operation; the confirmation rule stays in `LEGACY_DOORS` (`interfaces/authorization.py`) and is read from there, never copied |
+| The older commands | `interfaces/command_catalog.py` | Describes the older `at` leaves from their code. A door row names its operation; the confirmation rule stays in `LEGACY_DOORS` (`interfaces/authorization.py`) and is read from there, never copied |
 | Read commands | `interfaces/operator_commands.py`, `interfaces/inventory_commands.py`, `interfaces/management_cli.py`, `interfaces/replay_cli.py`, `settings/commands.py`, `strategies/commands.py`, `operations/commands.py`, `operations/release_commands.py` | Operator reads (with the outcomes `not_configured`, `unreachable`, `refused`, `ambiguous`), settings and risk (secrets hidden), strategies, inventory, release verify, deploy boundary, backup status; `at day` is also `operations.day` |
 | The terminal browser | `interfaces/interactive_cli.py` | `at interactive`: browse and run local commands |
 
@@ -246,7 +246,7 @@ Added 7 December 2026 (D-051, `docs/decisions.md`). One catalog describes every 
 * **Doors stay doors.** A row whose operation is in the catalogue above keeps its door, its grant action and its typed confirmation. Through `at invoke --format 2`, a gated row (approval `door`, `cli_typed`, `owner_word` or `file_first`) returns `owner_confirmation_required` (exit 3) with the command for the owner to type, and sends nothing. An agent never answers a door or a typed confirmation. Deploy, restore and mandate rows only name the at-ops script.
 * **Replays.** A repeated nonce through the catalog is answered from its first record, with no second ledger effect (`tests/integration/test_command_nonce_replay.py`), as REQ-SEC-002 asks.
 * **MCP and the owner API.** The MCP process can serve catalog rows as observe tools named `at_<id>` (`interfaces/mcp.py` `catalog_tools`), behind the same scope and disclosure checks, mounted only when `gateway.domains` names `at`. The owner API serves `GET /owner/api/v1/catalog` (`interfaces/api.py` `owner_catalog`) to the owner only, with no execute route. Both take only read rows with approval none that list their channel. No row lists `mcp` or `owner_api` today, and `at-mcp` is not installed. No MCP tool reaches a kernel operation (REQ-SEC-006 unchanged).
-* **Proofs.** `tests/contracts/test_command_contract.py`, `tests/contracts/test_legacy_command_table.py`, `tests/unit/test_mcp_catalog_tools.py`, `tests/integration/test_owner_api_catalog.py`.
+* **Proofs.** `tests/contracts/test_command_contract.py`, `tests/contracts/test_command_catalog.py`, `tests/unit/test_mcp_catalog_tools.py`, `tests/integration/test_owner_api_catalog.py`.
 
 ### Kill inputs
 
