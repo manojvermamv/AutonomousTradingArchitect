@@ -361,7 +361,7 @@ out-of-period lot never overrides a same-expiry one. Simulation data only: produ
 
 ### Step 4 as built
 
-> **Owner amendment, 20 November 2026 (D-015).** `ShadowDriver` (`src/autonomous_trading/operations/shadow_run.py@3f2b09b`) and `compose_shadow` were removed in `d0133c5`; the driver (now `ReplayDriver`) and the owner's acts live in `tests/replay/replay_harness.py`, and `read_market_file` moved from `adapters/compatibility.py` into `src/autonomous_trading/adapters/legacy_market.py`.
+> **Owner amendment, 20 November 2026 (D-015).** `ShadowDriver` (`src/autonomous_trading/operations/shadow_run.py@3f2b09b`) and `compose_shadow` were removed in `d0133c5`; the driver (now `ReplayDriver`) and the owner's acts live in `tests/replay/replay_harness.py`, and `read_market_file` moved from `adapters/compatibility.py` into `src/autonomous_trading/adapters/legacy_market.py@d66edcb90`.
 
 **Built** in OA_NEW `3db6e8d` on `slice-08` (after `165788a`; local only, not pushed).
 

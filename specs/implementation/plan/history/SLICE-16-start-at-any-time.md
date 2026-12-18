@@ -8,7 +8,7 @@
 
 > **Owner amendment — 27 November 2026 (correction):** The example profile now ships the account cutoff set: `account.limits.no_new_trade_after: "15:10"` (`config/live.example.yaml:119`). The 26 November note's "ships it unset (`config/live.example.yaml:245`)" is wrong now: that row carries the cutoff; only the per-strategy example row (`:251`) and the shipped default (`src/autonomous_trading/resources/defaults.yaml:109`) stay unset.
 
-> **Status — 4 December 2026:** Built; the code and `docs/decisions.md` (source repository) are the current truth; kept as the record of the plan. Since the plan: the replay composition moved to `src/autonomous_trading/replay_composition.py`; the audit table's `bootstrap.py` lines are pinned to the commit they were read at (`f3fe4431`, 12 November 2026). Record: [2026-12-04-reality-check](../../consistency/2026-12-04-reality-check.md).
+> **Status — 4 December 2026:** Built; the code and `docs/decisions.md` (source repository) are the current truth; kept as the record of the plan. Since the plan: the replay composition moved to `src/autonomous_trading/replay_composition.py@d66edcb90`; the audit table's `bootstrap.py` lines are pinned to the commit they were read at (`f3fe4431`, 12 November 2026). Record: [2026-12-04-reality-check](../../consistency/2026-12-04-reality-check.md).
 
 * **Status:** built (2026-11-14): steps 1–5 as built below. Step 1 (the audit) is built: it is this file's [Step 1 — audit (as built)](#step-1--audit-as-built). Steps 2–5 began as outlines in the standing rules' sense: each step's exact detail was written just before it is built, reviewed by two fresh EGM reviewers, built, run twice with the suite, break-checked and recorded "as built".
 
