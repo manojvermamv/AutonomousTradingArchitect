@@ -1,7 +1,24 @@
 # Roadmap
 
 <a id="current-status"></a>
-## Current status (10 December 2026)
+## Current status (25 December 2026)
+
+### [D] Installation and recovery
+
+The hardened clean installation passed on isolated Ubuntu with systemd and stand-ins.
+The fresh login could run `at holds status`. The extra `at ok` check reported an unknown
+calendar in isolation. On the rebuilt host it correctly identified the exchange holiday.
+The earlier installer block below is resolved. The separate simple-mode trial remains open.
+
+OpenAlgo rollback and restore passed separately in isolation. The rebuilt host passed health
+checks in Analyze mode. See the implementation checkout's local `HANDOFF.md` and
+`.workspace/reports/2026-12-25-owner-report.md` for evidence and the current queue.
+
+Reviewed 25 December 2026 against AutonomousTrading `agentic-desk` at
+`c3b7bba2c4340c0ecbc2e5cbd1381ad3f48a1b42`. Specification baseline
+`claude/spec-implementation-package` at `39efd9c1084d818d02402cf6fd6b95be366e0b75`.
+
+## Historical status (10 December 2026)
 
 *This section is rewritten in place at each update; it is the one place in the specification that says what runs and
 what is open. Everything below it is dated history. Read on 10 December 2026, after the close, from the source
