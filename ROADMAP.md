@@ -11,8 +11,8 @@ calendar in isolation. On the rebuilt host it correctly identified the exchange 
 The earlier installer block below is resolved. The separate simple-mode trial remains open.
 
 OpenAlgo rollback and restore passed separately in isolation. The rebuilt host passed health
-checks in Analyze mode. See the implementation checkout's local `HANDOFF.md` and
-`.workspace/reports/2026-12-25-owner-report.md` for evidence and the current queue.
+checks in Analyze mode. The implementation checkout keeps the dated evidence in `.workspace/reports/2026-12-25-owner-report.md`
+and open work in `.workspace/blocker-register.md`. The installed CLI reports current release and service state.
 
 Reviewed 25 December 2026 against AutonomousTrading `agentic-desk` at
 `c3b7bba2c4340c0ecbc2e5cbd1381ad3f48a1b42`. Specification baseline
@@ -979,7 +979,7 @@ Each audit update must make the time range and direction change legible:
 5. Update implementation milestone status from evidence at the named audited source branch and SHA, not from accepted design, a planned fix, a local-only change, or an older session. This documentation repository’s default branch does not identify the trading source revision. Runtime and broker claims name their exact release/session and environment.
 6. Keep dates directional. Assign a delivery window only when the user or measured dependency provides one. Do not make market-close, deployment, broker, or holdout evidence a prerequisite for independent isolated work.
 7. Keep the Paperclip roadmap's useful form—brief status preface, linked contents, at-a-glance table, concise status-marked milestones, open evidence, and dated history—without copying its project claims or treating its statuses as this project's evidence.
-8. Rewrite [Current status](#current-status) in place at each update, from the source repository's head, its `docs/decisions.md`, `HANDOFF.md` and register; what it replaces becomes a dated entry below it. Never add a second current-status section (added 10 December 2026).
+8. Rewrite [Current status](#current-status) in place at each update, from the source repository's head, its `docs/decisions.md`, installed CLI and register; what it replaces becomes a dated entry below it. Never add a second current-status section (added 10 December 2026).
 
 ### Audit date-window convention
 
