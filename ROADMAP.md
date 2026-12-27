@@ -1,7 +1,20 @@
 # Roadmap
 
 <a id="current-status"></a>
-## Current status (25 December 2026)
+## Current status (27 December 2026)
+
+### [P] Replay and research
+
+Session replay now supports `clock-v1` (D-095). The kernel handles square-off on its recorded clock.
+The original schedule remains available for older specifications. Ranking excludes legacy baskets with
+inactive protection, retrospective exits and unresolved exposure. Simulated fills without displayed size
+remain estimates. Rule candidates remain research-only under D-092.
+
+Reviewed 27 December 2026 against AutonomousTrading `agentic-desk` at
+`0db89db049460b2e02ca0506a73bc87397090bd4` and AutonomousTradingArchitect
+`claude/spec-implementation-package` at `cb105e16895568bc1f28317ee6aa9352edeb9e08`.
+
+## Historical status (25 December 2026)
 
 ### [D] Installation and recovery
 
